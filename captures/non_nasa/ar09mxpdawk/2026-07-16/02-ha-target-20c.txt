@@ -1,0 +1,547 @@
+INFO ESPHome 2026.7.0
+INFO Loaded validated config cache for samsung-klima.yaml, skipping validation.
+INFO Starting log output from 192.168.4.187 using esphome API
+INFO Successfully resolved samsung-klima @ 192.168.4.187 in 0.000s
+INFO Successfully connected to samsung-klima @ 192.168.4.187 in 0.046s
+INFO Successful handshake with samsung-klima @ 192.168.4.187 in 0.211s
+[22:52:22.290][I][app:151]: ESPHome version 2026.7.0 compiled on 2026-07-16 22:41:31 +0200
+[22:52:22.291][I][app:158]: ESP32 Chip: ESP32 rev1.1, 2 core(s)
+[22:52:22.291][W][app:198]: Bootloader supports SRAM1 as IRAM (+40KB). Set sram1_as_iram: true under esp32 > framework > advanced
+[22:52:22.291][C][logger:223]: Logger:
+[22:52:22.291][C][logger:223]:   Max Level: DEBUG
+[22:52:22.291][C][logger:223]:   Initial Level: DEBUG
+[22:52:22.294][C][logger:230]:   Log Baud Rate: 0
+[22:52:22.294][C][logger:230]:   Hardware UART: UART0
+[22:52:22.294][C][logger:239]:   Task Log Buffer Size: 768 bytes
+[22:52:22.327][C][uart.idf:254]: UART Bus 0:
+[22:52:22.331][C][uart.idf:131]:   TX Pin: GPIO19
+[22:52:22.331][C][uart.idf:131]:   RX Pin: GPIO22
+[22:52:22.331][C][uart.idf:259]:   RX Buffer Size: 512
+[22:52:22.331][C][uart.idf:259]:   RX Full Threshold: 7
+[22:52:22.331][C][uart.idf:259]:   RX Timeout: 2
+[22:52:22.334][C][uart.idf:268]:   Baud Rate: 9600 baud
+[22:52:22.334][C][uart.idf:268]:   Data Bits: 8
+[22:52:22.334][C][uart.idf:268]:   Parity: EVEN
+[22:52:22.334][C][uart.idf:268]:   Stop bits: 1
+[22:52:22.334][C][uart.idf:268]:   Wake on data RX: ENABLED
+[22:52:22.350][D][samsung_ac:790]: RECV: {src:c8;dst:f0;cmd:8d;command8D:{inverter_current[A]:17.200001; inverter_voltage[V]:246.000000; inverter_power[W]:423.120026}}
+[22:52:22.354][C][samsung_ac:091]: Samsung_AC:
+[22:52:22.397][C][captive_portal:133]: Captive Portal:
+[22:52:22.397][C][wifi:1553]: WiFi:
+[22:52:22.397][C][wifi:1553]:   Local MAC: 8C:94:DF:16:1D:98
+[22:52:22.397][C][wifi:1553]:   Connected: YES
+[22:52:22.397][C][wifi:1259]:   IP Address: 192.168.4.187
+[22:52:22.414][C][wifi:1270]:   SSID: 'AirStation_IoT'
+[22:52:22.414][C][wifi:1270]:   BSSID: EE:63:DA:03:EE:6B
+[22:52:22.414][C][wifi:1270]:   Hostname: 'samsung-klima'
+[22:52:22.414][C][wifi:1270]:   Signal strength: -62 dB ▂▄▆█
+[22:52:22.414][C][wifi:1270]:   Channel: 11
+[22:52:22.414][C][wifi:1270]:   Subnet: 255.255.255.0
+[22:52:22.414][C][wifi:1270]:   Gateway: 192.168.4.1
+[22:52:22.414][C][wifi:1270]:   DNS1: 192.168.4.1
+[22:52:22.414][C][wifi:1270]:   DNS2: 0.0.0.0
+[22:52:22.426][C][esphome.ota:098]: Over-The-Air updates:
+[22:52:22.426][C][esphome.ota:098]:   Address: samsung-klima.local:3232
+[22:52:22.426][C][esphome.ota:098]:   Version: 2
+[22:52:22.454][C][safe_mode:058]: Safe Mode:
+[22:52:22.454][C][safe_mode:058]:   Successful after: 60s
+[22:52:22.454][C][safe_mode:058]:   Invoke after: 10 attempts
+[22:52:22.454][C][safe_mode:058]:   Duration: 300s
+[22:52:22.455][C][safe_mode:079]:   Bootloader rollback: supported
+[22:52:22.467][C][web_server.ota:256]: Web Server OTA
+[22:52:22.471][C][api:269]: Server:
+[22:52:22.471][C][api:269]:   Address: samsung-klima.local:6053
+[22:52:22.471][C][api:269]:   Listen backlog: 4
+[22:52:22.471][C][api:269]:   Max connections: 5
+[22:52:22.474][C][api:276]:   Noise encryption: YES
+[22:52:22.478][C][mdns:259]: mDNS:
+[22:52:22.478][C][mdns:259]:   Hostname: samsung-klima
+[22:52:22.482][D][samsung_ac:790]: RECV: {src:c8;dst:ad;cmd:d1;raw:fe000000000000004a}
+[22:52:22.555][D][samsung_ac:790]: RECV: {src:c8;dst:00;cmd:f0;commandF0:{ou_freeze_protection:0; ou_heating_overload:0; ou_defrost_control:0; ou_discharge_protection:0; ou_current_control:0; inverter_order_frequency[Hz]:19; inverter_target_frequency[Hz]:18; inverter_current_frequency[Hz]:18; ou_bldc_fan:0; ou_error_code:00}}
+[22:52:22.568][D][samsung_ac:790]: RECV: {src:00;dst:c8;cmd:24;raw:0000000000000000ec}
+[22:52:22.658][S][sensor]: 'Samsung Fehlercode' >> 0 
+[22:52:22.824][D][samsung_ac:790]: RECV: {src:c8;dst:d0;cmd:c6;commandC6:{control_status:1}}
+[22:52:22.963][D][samsung_ac:790]: RECV: {src:c8;dst:f0;cmd:8d;command8D:{inverter_current[A]:17.200001; inverter_voltage[V]:246.000000; inverter_power[W]:423.120026}}
+[22:52:23.067][S][sensor]: 'Samsung Momentanleistung' >> 423.1 W
+[22:52:23.067][S][sensor]: 'Samsung Strom' >> 1.72 A
+[22:52:23.067][S][sensor]: 'Samsung Spannung' >> 246.0 V
+[22:52:23.068][S][sensor]: 'Samsung Energie' >> 0.058 kWh
+[22:52:23.096][D][samsung_ac:790]: RECV: {src:c8;dst:ad;cmd:d1;raw:fe000000000000004a}
+[22:52:23.168][D][samsung_ac:790]: RECV: {src:c8;dst:00;cmd:f1;commandF1:{Electronic Expansion Valves: EEV_A:82; EEV_B:4610; EEV_C:20480; EEV_D:128}}
+[22:52:23.190][D][samsung_ac:790]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:16°C; room_temp:17°C; pipe_in:10°C; pipe_out:12°C; power:1; wind_direction:26; fanspeed:0; mode:22}}
+[22:52:23.298][S][sensor]: 'Samsung Verdampfer Eintritt' >> 10.0 °C
+[22:52:23.298][S][sensor]: 'Samsung Verdampfer Austritt' >> 12.0 °C
+[22:52:23.299][S][number]: 'Samsung Solltemperatur' >> 16.00
+[22:52:23.299][S][climate]: 'Samsung Klima' >>
+[22:52:23.299][S][climate]:   Mode: HEAT_COOL
+[22:52:23.299][S][climate]:   Fan Mode: AUTO
+[22:52:23.299][S][climate]:   Swing Mode: VERTICAL
+[22:52:23.299][S][climate]:   Current Temperature: 17.00°C
+[22:52:23.299][S][climate]:   Target Temperature: 16.00°C
+[22:52:23.299][S][sensor]: 'Samsung Innentemperatur' >> 17.0 °C
+[22:52:23.300][S][select]: 'Samsung Betriebsart' >> Auto
+[22:52:23.440][D][samsung_ac:790]: RECV: {src:c8;dst:d0;cmd:c6;commandC6:{control_status:1}}
+[22:52:23.579][D][samsung_ac:790]: RECV: {src:c8;dst:f0;cmd:8d;command8D:{inverter_current[A]:17.200001; inverter_voltage[V]:246.000000; inverter_power[W]:423.120026}}
+[22:52:23.681][S][sensor]: 'Samsung Momentanleistung' >> 423.1 W
+[22:52:23.681][S][sensor]: 'Samsung Strom' >> 1.72 A
+[22:52:23.681][S][sensor]: 'Samsung Spannung' >> 246.0 V
+[22:52:23.682][S][sensor]: 'Samsung Energie' >> 0.058 kWh
+[22:52:23.718][D][samsung_ac:790]: RECV: {src:c8;dst:ad;cmd:d1;raw:fe000000000000004a}
+[22:52:23.788][D][samsung_ac:790]: RECV: {src:c8;dst:00;cmd:f3;commandF3:{inverter_max_frequency[Hz]:24; inverter_total_capacity_requirement[kW]:2.100000; inverter_current[ADC]:0.800000; inverter_voltage[VDC]:0.000000; inverter_power[W]:0.000000}}
+[22:52:23.810][D][samsung_ac:790]: RECV: {src:00;dst:c8;cmd:25;raw:0000000000000000ed}
+[22:52:24.058][D][samsung_ac:790]: RECV: {src:c8;dst:d0;cmd:c6;commandC6:{control_status:1}}
+[22:52:24.200][D][samsung_ac:790]: RECV: {src:c8;dst:f0;cmd:8d;command8D:{inverter_current[A]:17.200001; inverter_voltage[V]:246.000000; inverter_power[W]:423.120026}}
+[22:52:24.300][S][sensor]: 'Samsung Momentanleistung' >> 423.1 W
+[22:52:24.300][S][sensor]: 'Samsung Strom' >> 1.72 A
+[22:52:24.301][S][sensor]: 'Samsung Spannung' >> 246.0 V
+[22:52:24.301][S][sensor]: 'Samsung Energie' >> 0.058 kWh
+[22:52:24.338][D][samsung_ac:790]: RECV: {src:c8;dst:ad;cmd:d1;raw:fe000000000000004a}
+[22:52:24.408][D][samsung_ac:790]: RECV: {src:c8;dst:00;cmd:f4;raw:4e009b0000000000e9}
+[22:52:24.431][D][samsung_ac:790]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:16°C; room_temp:17°C; pipe_in:10°C; pipe_out:12°C; power:1; wind_direction:26; fanspeed:0; mode:22}}
+[22:52:24.538][S][sensor]: 'Samsung Verdampfer Eintritt' >> 10.0 °C
+[22:52:24.538][S][sensor]: 'Samsung Verdampfer Austritt' >> 12.0 °C
+[22:52:24.538][S][number]: 'Samsung Solltemperatur' >> 16.00
+[22:52:24.538][S][climate]: 'Samsung Klima' >>
+[22:52:24.538][S][climate]:   Mode: HEAT_COOL
+[22:52:24.538][S][climate]:   Fan Mode: AUTO
+[22:52:24.538][S][climate]:   Swing Mode: VERTICAL
+[22:52:24.538][S][climate]:   Current Temperature: 17.00°C
+[22:52:24.538][S][climate]:   Target Temperature: 16.00°C
+[22:52:24.539][S][sensor]: 'Samsung Innentemperatur' >> 17.0 °C
+[22:52:24.539][S][select]: 'Samsung Betriebsart' >> Auto
+[22:52:24.678][D][samsung_ac:790]: RECV: {src:c8;dst:d0;cmd:c6;commandC6:{control_status:1}}
+[22:52:24.820][D][samsung_ac:790]: RECV: {src:c8;dst:f0;cmd:8d;command8D:{inverter_current[A]:17.200001; inverter_voltage[V]:246.000000; inverter_power[W]:423.120026}}
+[22:52:24.928][S][sensor]: 'Samsung Momentanleistung' >> 423.1 W
+[22:52:24.928][S][sensor]: 'Samsung Strom' >> 1.72 A
+[22:52:24.928][S][sensor]: 'Samsung Spannung' >> 246.0 V
+[22:52:24.929][S][sensor]: 'Samsung Energie' >> 0.059 kWh
+[22:52:24.957][D][samsung_ac:790]: RECV: {src:c8;dst:ad;cmd:d1;raw:fe000000000000004a}
+[22:52:25.028][D][samsung_ac:790]: RECV: {src:c8;dst:00;cmd:f8;raw:040000000000000034}
+[22:52:25.050][D][samsung_ac:790]: RECV: {src:00;dst:c8;cmd:28;raw:0002000000000002e0}
+[22:52:25.298][D][samsung_ac:790]: RECV: {src:c8;dst:d0;cmd:c6;commandC6:{control_status:1}}
+[22:52:25.440][D][samsung_ac:790]: RECV: {src:c8;dst:f0;cmd:8d;command8D:{inverter_current[A]:17.200001; inverter_voltage[V]:246.000000; inverter_power[W]:423.120026}}
+[22:52:25.543][S][sensor]: 'Samsung Momentanleistung' >> 423.1 W
+[22:52:25.544][S][sensor]: 'Samsung Strom' >> 1.72 A
+[22:52:25.544][S][sensor]: 'Samsung Spannung' >> 246.0 V
+[22:52:25.544][S][sensor]: 'Samsung Energie' >> 0.059 kWh
+[22:52:25.594][D][samsung_ac:790]: RECV: {src:c8;dst:ad;cmd:d1;raw:fe000000000000004a}
+[22:52:25.664][D][samsung_ac:790]: RECV: {src:c8;dst:00;cmd:f5;raw:9f00645a50360c3cca}
+[22:52:25.743][D][samsung_ac:790]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:16°C; room_temp:17°C; pipe_in:10°C; pipe_out:12°C; power:1; wind_direction:26; fanspeed:0; mode:22}}
+[22:52:25.775][S][sensor]: 'Samsung Verdampfer Eintritt' >> 10.0 °C
+[22:52:25.775][S][sensor]: 'Samsung Verdampfer Austritt' >> 12.0 °C
+[22:52:25.775][S][number]: 'Samsung Solltemperatur' >> 16.00
+[22:52:25.776][S][climate]: 'Samsung Klima' >>
+[22:52:25.776][S][climate]:   Mode: HEAT_COOL
+[22:52:25.776][S][climate]:   Fan Mode: AUTO
+[22:52:25.776][S][climate]:   Swing Mode: VERTICAL
+[22:52:25.776][S][climate]:   Current Temperature: 17.00°C
+[22:52:25.776][S][climate]:   Target Temperature: 16.00°C
+[22:52:25.776][S][sensor]: 'Samsung Innentemperatur' >> 17.0 °C
+[22:52:25.776][S][select]: 'Samsung Betriebsart' >> Auto
+[22:52:25.932][D][samsung_ac:790]: RECV: {src:c8;dst:d0;cmd:c6;commandC6:{control_status:1}}
+[22:52:26.071][D][samsung_ac:790]: RECV: {src:c8;dst:f0;cmd:8d;command8D:{inverter_current[A]:17.200001; inverter_voltage[V]:246.000000; inverter_power[W]:423.120026}}
+[22:52:26.160][S][sensor]: 'Samsung Momentanleistung' >> 423.1 W
+[22:52:26.161][S][sensor]: 'Samsung Strom' >> 1.72 A
+[22:52:26.161][S][sensor]: 'Samsung Spannung' >> 246.0 V
+[22:52:26.161][S][sensor]: 'Samsung Energie' >> 0.059 kWh
+[22:52:26.201][D][samsung_ac:790]: RECV: {src:c8;dst:ad;cmd:d1;raw:fe000000000000004a}
+[22:52:26.268][D][samsung_ac:790]: RECV: {src:c8;dst:00;cmd:c5;raw:00008700000000008a}
+[22:52:26.303][D][samsung_ac:790]: RECV: {src:00;dst:c8;cmd:2d;raw:0000000000000000e5}
+[22:52:26.546][D][samsung_ac:790]: RECV: {src:c8;dst:d0;cmd:c6;commandC6:{control_status:1}}
+[22:52:26.820][D][samsung_ac:790]: RECV: {src:c8;dst:ad;cmd:d1;raw:fe000000000000004a}
+[22:52:26.889][D][samsung_ac:790]: RECV: {src:c8;dst:00;cmd:c9;raw:010000010000000203}
+[22:52:26.917][D][samsung_ac:790]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:16°C; room_temp:17°C; pipe_in:10°C; pipe_out:12°C; power:1; wind_direction:26; fanspeed:0; mode:22}}
+[22:52:27.023][S][sensor]: 'Samsung Verdampfer Eintritt' >> 10.0 °C
+[22:52:27.023][S][sensor]: 'Samsung Verdampfer Austritt' >> 12.0 °C
+[22:52:27.159][D][samsung_ac:790]: RECV: {src:c8;dst:d0;cmd:c6;commandC6:{control_status:1}}
+[22:52:27.301][D][samsung_ac:790]: RECV: {src:c8;dst:f0;cmd:8d;command8D:{inverter_current[A]:17.200001; inverter_voltage[V]:246.000000; inverter_power[W]:423.120026}}
+[22:52:27.402][S][sensor]: 'Samsung Momentanleistung' >> 423.1 W
+[22:52:27.402][S][sensor]: 'Samsung Strom' >> 1.72 A
+[22:52:27.403][S][sensor]: 'Samsung Spannung' >> 246.0 V
+[22:52:27.403][S][sensor]: 'Samsung Energie' >> 0.059 kWh
+[22:52:27.443][D][samsung_ac:790]: RECV: {src:c8;dst:ad;cmd:d1;raw:fe000000000000004a}
+[22:52:27.510][D][samsung_ac:790]: RECV: {src:c8;dst:00;cmd:a9;raw:0000008f00000000ee}
+[22:52:27.540][D][samsung_ac:790]: RECV: {src:00;dst:c8;cmd:1c;raw:0400000000000000d0}
+[22:52:27.780][D][samsung_ac:790]: RECV: {src:c8;dst:d0;cmd:c6;commandC6:{control_status:1}}
+[22:52:27.921][D][samsung_ac:790]: RECV: {src:c8;dst:f0;cmd:8d;command8D:{inverter_current[A]:17.200001; inverter_voltage[V]:246.000000; inverter_power[W]:423.120026}}
+[22:52:28.022][S][sensor]: 'Samsung Momentanleistung' >> 423.1 W
+[22:52:28.022][S][sensor]: 'Samsung Strom' >> 1.72 A
+[22:52:28.022][S][sensor]: 'Samsung Spannung' >> 246.0 V
+[22:52:28.023][S][sensor]: 'Samsung Energie' >> 0.059 kWh
+[22:52:28.059][D][samsung_ac:790]: RECV: {src:c8;dst:ad;cmd:d1;raw:fe000000000000004a}
+[22:52:28.129][D][samsung_ac:790]: RECV: {src:c8;dst:00;cmd:8f;raw:0000ce006e00eb000c}
+[22:52:28.152][D][samsung_ac:790]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:16°C; room_temp:17°C; pipe_in:10°C; pipe_out:12°C; power:1; wind_direction:26; fanspeed:0; mode:22}}
+[22:52:28.255][S][sensor]: 'Samsung Verdampfer Eintritt' >> 10.0 °C
+[22:52:28.255][S][sensor]: 'Samsung Verdampfer Austritt' >> 12.0 °C
+[22:52:28.402][D][samsung_ac:790]: RECV: {src:c8;dst:d0;cmd:c6;commandC6:{control_status:1}}
+[22:52:28.559][D][samsung_ac:790]: RECV: {src:c8;dst:f0;cmd:8d;command8D:{inverter_current[A]:17.200001; inverter_voltage[V]:246.000000; inverter_power[W]:423.120026}}
+[22:52:28.659][S][sensor]: 'Samsung Momentanleistung' >> 423.1 W
+[22:52:28.659][S][sensor]: 'Samsung Strom' >> 1.72 A
+[22:52:28.659][S][sensor]: 'Samsung Spannung' >> 246.0 V
+[22:52:28.659][S][sensor]: 'Samsung Energie' >> 0.059 kWh
+[22:52:28.680][D][samsung_ac:790]: RECV: {src:c8;dst:ad;cmd:d1;raw:fe000000000000004a}
+[22:52:28.761][D][samsung_ac:790]: RECV: {src:c8;dst:00;cmd:ef;raw:2f3b011f00013f0013}
+[22:52:28.774][D][samsung_ac:790]: RECV: {src:00;dst:c8;cmd:ef;raw:ff095e00000000008f}
+[22:52:29.021][D][samsung_ac:790]: RECV: {src:c8;dst:d0;cmd:c6;commandC6:{control_status:1}}
+[22:52:29.173][D][samsung_ac:790]: RECV: {src:c8;dst:f0;cmd:8d;command8D:{inverter_current[A]:17.200001; inverter_voltage[V]:246.000000; inverter_power[W]:423.120026}}
+[22:52:29.279][S][sensor]: 'Samsung Momentanleistung' >> 423.1 W
+[22:52:29.279][S][sensor]: 'Samsung Strom' >> 1.72 A
+[22:52:29.279][S][sensor]: 'Samsung Spannung' >> 246.0 V
+[22:52:29.279][S][sensor]: 'Samsung Energie' >> 0.059 kWh
+[22:52:29.309][D][samsung_ac:790]: RECV: {src:c8;dst:ad;cmd:d1;raw:fe000000000000004a}
+[22:52:29.377][D][samsung_ac:790]: RECV: {src:c8;dst:00;cmd:c0;commandC0:{ou_operation_mode:89; ou_4way_valve:0; ou_hot_gas_bypass:0; ou_compressor:1; ou_ac_fan:0; ou_outdoor_temp:23°C; ou_discharge_temp:37°C; ou_condenser_mid_temp:27°C}}
+[22:52:29.393][D][samsung_ac:790]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:16°C; room_temp:17°C; pipe_in:10°C; pipe_out:12°C; power:1; wind_direction:26; fanspeed:0; mode:22}}
+[22:52:29.479][S][sensor]: 'Samsung Außentemperatur' >> 23.0 °C
+[22:52:29.479][S][sensor]: 'Samsung Verdampfer Eintritt' >> 10.0 °C
+[22:52:29.480][S][sensor]: 'Samsung Verdampfer Austritt' >> 12.0 °C
+[22:52:29.641][D][samsung_ac:790]: RECV: {src:c8;dst:d0;cmd:c6;commandC6:{control_status:1}}
+[22:52:29.783][D][samsung_ac:790]: RECV: {src:c8;dst:f0;cmd:8d;command8D:{inverter_current[A]:17.200001; inverter_voltage[V]:246.000000; inverter_power[W]:423.120026}}
+[22:52:29.887][S][sensor]: 'Samsung Momentanleistung' >> 423.1 W
+[22:52:29.887][S][sensor]: 'Samsung Strom' >> 1.72 A
+[22:52:29.888][S][sensor]: 'Samsung Spannung' >> 246.0 V
+[22:52:29.888][S][sensor]: 'Samsung Energie' >> 0.059 kWh
+[22:52:29.923][D][samsung_ac:790]: RECV: {src:c8;dst:ad;cmd:d1;raw:fe000000000000004a}
+[22:52:29.992][D][samsung_ac:790]: RECV: {src:c8;dst:00;cmd:c1;commandC1:{ou_sump_temp:127°F}}
+[22:52:30.026][D][samsung_ac:790]: RECV: {src:00;dst:c8;cmd:40;raw:20000000601500439e}
+[22:52:30.260][D][samsung_ac:790]: RECV: {src:c8;dst:d0;cmd:c6;commandC6:{control_status:1}}
+[22:52:30.403][D][samsung_ac:790]: RECV: {src:c8;dst:f0;cmd:8d;command8D:{inverter_current[A]:17.200001; inverter_voltage[V]:246.000000; inverter_power[W]:423.120026}}
+[22:52:30.503][S][sensor]: 'Samsung Momentanleistung' >> 423.1 W
+[22:52:30.503][S][sensor]: 'Samsung Strom' >> 1.72 A
+[22:52:30.503][S][sensor]: 'Samsung Spannung' >> 246.0 V
+[22:52:30.504][S][sensor]: 'Samsung Energie' >> 0.059 kWh
+[22:52:30.540][D][samsung_ac:790]: RECV: {src:c8;dst:ad;cmd:d1;raw:fe000000000000004a}
+[22:52:30.611][D][samsung_ac:790]: RECV: {src:c8;dst:00;cmd:c2;raw:60000000000000006a}
+[22:52:30.639][D][samsung_ac:790]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:16°C; room_temp:17°C; pipe_in:10°C; pipe_out:12°C; power:1; wind_direction:26; fanspeed:0; mode:22}}
+[22:52:30.742][S][sensor]: 'Samsung Verdampfer Eintritt' >> 10.0 °C
+[22:52:30.742][S][sensor]: 'Samsung Verdampfer Austritt' >> 12.0 °C
+[22:52:30.881][D][samsung_ac:790]: RECV: {src:c8;dst:d0;cmd:c6;commandC6:{control_status:1}}
+[22:52:31.051][D][samsung_ac:790]: RECV: {src:c8;dst:f0;cmd:8d;command8D:{inverter_current[A]:17.200001; inverter_voltage[V]:246.000000; inverter_power[W]:423.120026}}
+[22:52:31.124][S][sensor]: 'Samsung Momentanleistung' >> 423.1 W
+[22:52:31.124][S][sensor]: 'Samsung Strom' >> 1.72 A
+[22:52:31.124][S][sensor]: 'Samsung Spannung' >> 246.0 V
+[22:52:31.125][S][sensor]: 'Samsung Energie' >> 0.059 kWh
+[22:52:31.160][D][samsung_ac:790]: RECV: {src:c8;dst:ad;cmd:d1;raw:fe000000000000004a}
+[22:52:31.232][D][samsung_ac:790]: RECV: {src:c8;dst:00;cmd:c3;raw:00000020001000003b}
+[22:52:31.254][D][samsung_ac:790]: RECV: {src:00;dst:c8;cmd:21;raw:0300004600000000ac}
+[22:52:31.502][D][samsung_ac:790]: RECV: {src:c8;dst:d0;cmd:c6;commandC6:{control_status:1}}
+[22:52:31.782][D][samsung_ac:790]: RECV: {src:c8;dst:ad;cmd:d1;raw:fe000000000000004a}
+[22:52:31.852][D][samsung_ac:790]: RECV: {src:c8;dst:00;cmd:80;raw:00020050052000003f}
+[22:52:31.875][D][samsung_ac:790]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:20°C; room_temp:17°C; pipe_in:10°C; pipe_out:12°C; power:1; wind_direction:26; fanspeed:0; mode:22}}
+[22:52:31.877][I][samsung_ac:825]: Cmd20 received: src=00, wind_direction=26, target_temp=5120, power=1, mode=34, fanspeed=0
+[22:52:31.884][D][samsung_ac:848]: Cmd20: Removed 1 matching request(s) for 00 (backup ack)
+[22:52:31.987][S][sensor]: 'Samsung Verdampfer Eintritt' >> 10.0 °C
+[22:52:31.987][S][sensor]: 'Samsung Verdampfer Austritt' >> 12.0 °C
+[22:52:31.987][S][number]: 'Samsung Solltemperatur' >> 20.00
+[22:52:31.988][S][climate]: 'Samsung Klima' >>
+[22:52:31.988][S][climate]:   Mode: HEAT_COOL
+[22:52:31.988][S][climate]:   Fan Mode: AUTO
+[22:52:31.988][S][climate]:   Swing Mode: VERTICAL
+[22:52:31.988][S][climate]:   Current Temperature: 17.00°C
+[22:52:31.988][S][climate]:   Target Temperature: 20.00°C
+[22:52:31.988][S][sensor]: 'Samsung Innentemperatur' >> 17.0 °C
+[22:52:31.988][S][select]: 'Samsung Betriebsart' >> Auto
+[22:52:32.122][D][samsung_ac:790]: RECV: {src:c8;dst:d0;cmd:c6;commandC6:{control_status:1}}
+[22:52:32.277][D][samsung_ac:790]: RECV: {src:c8;dst:f0;cmd:8d;command8D:{inverter_current[A]:17.200001; inverter_voltage[V]:246.000000; inverter_power[W]:423.120026}}
+[22:52:32.380][S][sensor]: 'Samsung Momentanleistung' >> 423.1 W
+[22:52:32.380][S][sensor]: 'Samsung Strom' >> 1.72 A
+[22:52:32.380][S][sensor]: 'Samsung Spannung' >> 246.0 V
+[22:52:32.381][S][sensor]: 'Samsung Energie' >> 0.059 kWh
+[22:52:32.401][D][samsung_ac:790]: RECV: {src:c8;dst:ad;cmd:d1;raw:fe000000000000004a}
+[22:52:32.481][D][samsung_ac:790]: RECV: {src:c8;dst:00;cmd:82;raw:01131300000000004b}
+[22:52:32.494][D][samsung_ac:790]: RECV: {src:00;dst:c8;cmd:2f;raw:00c800ac006a007b92}
+[22:52:32.750][D][samsung_ac:790]: RECV: {src:c8;dst:d0;cmd:c6;commandC6:{control_status:1}}
+[22:52:32.891][D][samsung_ac:790]: RECV: {src:c8;dst:f0;cmd:8d;command8D:{inverter_current[A]:17.200001; inverter_voltage[V]:246.000000; inverter_power[W]:423.120026}}
+[22:52:32.993][S][sensor]: 'Samsung Momentanleistung' >> 423.1 W
+[22:52:32.993][S][sensor]: 'Samsung Strom' >> 1.72 A
+[22:52:32.994][S][sensor]: 'Samsung Spannung' >> 246.0 V
+[22:52:32.994][S][sensor]: 'Samsung Energie' >> 0.059 kWh
+[22:52:33.021][D][samsung_ac:790]: RECV: {src:c8;dst:ad;cmd:d1;raw:fe000000000000004a}
+[22:52:33.095][D][samsung_ac:790]: RECV: {src:c8;dst:00;cmd:88;raw:000000ff00000000bf}
+[22:52:33.115][D][samsung_ac:790]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:20°C; room_temp:17°C; pipe_in:10°C; pipe_out:12°C; power:1; wind_direction:26; fanspeed:0; mode:22}}
+[22:52:33.117][D][samsung_ac:848]: Cmd20: Removed 1 matching request(s) for 00 (backup ack)
+[22:52:33.225][S][sensor]: 'Samsung Verdampfer Eintritt' >> 10.0 °C
+[22:52:33.225][S][sensor]: 'Samsung Verdampfer Austritt' >> 12.0 °C
+[22:52:33.225][S][number]: 'Samsung Solltemperatur' >> 20.00
+[22:52:33.226][S][climate]: 'Samsung Klima' >>
+[22:52:33.226][S][climate]:   Mode: HEAT_COOL
+[22:52:33.226][S][climate]:   Fan Mode: AUTO
+[22:52:33.226][S][climate]:   Swing Mode: VERTICAL
+[22:52:33.226][S][climate]:   Current Temperature: 17.00°C
+[22:52:33.226][S][climate]:   Target Temperature: 20.00°C
+[22:52:33.226][S][sensor]: 'Samsung Innentemperatur' >> 17.0 °C
+[22:52:33.226][S][select]: 'Samsung Betriebsart' >> Auto
+[22:52:33.364][D][samsung_ac:790]: RECV: {src:c8;dst:d0;cmd:c6;commandC6:{control_status:1}}
+[22:52:33.504][D][samsung_ac:790]: RECV: {src:c8;dst:f0;cmd:8d;command8D:{inverter_current[A]:17.200001; inverter_voltage[V]:246.000000; inverter_power[W]:423.120026}}
+[22:52:33.607][S][sensor]: 'Samsung Momentanleistung' >> 423.1 W
+[22:52:33.607][S][sensor]: 'Samsung Strom' >> 1.72 A
+[22:52:33.607][S][sensor]: 'Samsung Spannung' >> 246.0 V
+[22:52:33.608][S][sensor]: 'Samsung Energie' >> 0.060 kWh
+[22:52:33.643][D][samsung_ac:790]: RECV: {src:c8;dst:ad;cmd:d1;raw:fe000000000000004a}
+[22:52:33.712][D][samsung_ac:790]: RECV: {src:c8;dst:00;cmd:8d;command8D:{inverter_current[A]:17.200001; inverter_voltage[V]:246.000000; inverter_power[W]:423.120026}}
+[22:52:33.742][D][samsung_ac:790]: RECV: {src:00;dst:c8;cmd:23;raw:00000071000000009a}
+[22:52:33.820][S][sensor]: 'Samsung Momentanleistung' >> 423.1 W
+[22:52:33.821][S][sensor]: 'Samsung Strom' >> 1.72 A
+[22:52:33.821][S][sensor]: 'Samsung Spannung' >> 246.0 V
+[22:52:33.821][S][sensor]: 'Samsung Energie' >> 0.060 kWh
+[22:52:33.983][D][samsung_ac:790]: RECV: {src:c8;dst:d0;cmd:c6;commandC6:{control_status:1}}
+[22:52:34.125][D][samsung_ac:790]: RECV: {src:c8;dst:f0;cmd:8d;command8D:{inverter_current[A]:17.200001; inverter_voltage[V]:246.000000; inverter_power[W]:423.120026}}
+[22:52:34.225][S][sensor]: 'Samsung Momentanleistung' >> 423.1 W
+[22:52:34.225][S][sensor]: 'Samsung Strom' >> 1.72 A
+[22:52:34.226][S][sensor]: 'Samsung Spannung' >> 246.0 V
+[22:52:34.226][S][sensor]: 'Samsung Energie' >> 0.060 kWh
+[22:52:34.262][D][samsung_ac:790]: RECV: {src:c8;dst:ad;cmd:d1;raw:fe000000000000004a}
+[22:52:34.333][D][samsung_ac:790]: RECV: {src:c8;dst:00;cmd:f0;commandF0:{ou_freeze_protection:0; ou_heating_overload:0; ou_defrost_control:0; ou_discharge_protection:0; ou_current_control:0; inverter_order_frequency[Hz]:15; inverter_target_frequency[Hz]:18; inverter_current_frequency[Hz]:18; ou_bldc_fan:0; ou_error_code:00}}
+[22:52:34.355][D][samsung_ac:790]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:20°C; room_temp:17°C; pipe_in:10°C; pipe_out:12°C; power:1; wind_direction:26; fanspeed:0; mode:22}}
+[22:52:34.446][S][sensor]: 'Samsung Fehlercode' >> 0 
+[22:52:34.446][S][sensor]: 'Samsung Verdampfer Eintritt' >> 10.0 °C
+[22:52:34.446][S][sensor]: 'Samsung Verdampfer Austritt' >> 12.0 °C
+[22:52:34.446][S][number]: 'Samsung Solltemperatur' >> 20.00
+[22:52:34.447][S][climate]: 'Samsung Klima' >>
+[22:52:34.447][S][climate]:   Mode: HEAT_COOL
+[22:52:34.447][S][climate]:   Fan Mode: AUTO
+[22:52:34.447][S][climate]:   Swing Mode: VERTICAL
+[22:52:34.447][S][climate]:   Current Temperature: 17.00°C
+[22:52:34.447][S][climate]:   Target Temperature: 20.00°C
+[22:52:34.447][S][sensor]: 'Samsung Innentemperatur' >> 17.0 °C
+[22:52:34.447][S][select]: 'Samsung Betriebsart' >> Auto
+[22:52:34.613][D][samsung_ac:790]: RECV: {src:c8;dst:d0;cmd:c6;commandC6:{control_status:1}}
+[22:52:34.754][D][samsung_ac:790]: RECV: {src:c8;dst:f0;cmd:8d;command8D:{inverter_current[A]:0.000000; inverter_voltage[V]:0.000000; inverter_power[W]:0.000000}}
+[22:52:34.853][S][sensor]: 'Samsung Momentanleistung' >> 0.0 W
+[22:52:34.854][S][sensor]: 'Samsung Strom' >> 0.00 A
+[22:52:34.854][S][sensor]: 'Samsung Spannung' >> 0.0 V
+[22:52:34.854][S][sensor]: 'Samsung Energie' >> 0.060 kWh
+[22:52:34.901][D][samsung_ac:790]: RECV: {src:c8;dst:ad;cmd:d1;raw:fe000000000000004a}
+[22:52:34.961][D][samsung_ac:790]: RECV: {src:c8;dst:00;cmd:f1;commandF1:{Electronic Expansion Valves: EEV_A:82; EEV_B:4610; EEV_C:20480; EEV_D:128}}
+[22:52:34.983][D][samsung_ac:790]: RECV: {src:00;dst:c8;cmd:24;raw:0000000000000000ec}
+[22:52:35.244][D][samsung_ac:790]: RECV: {src:c8;dst:d0;cmd:c6;commandC6:{control_status:1}}
+[22:52:35.373][D][samsung_ac:790]: RECV: {src:c8;dst:f0;cmd:8d;command8D:{inverter_current[A]:0.000000; inverter_voltage[V]:0.000000; inverter_power[W]:0.000000}}
+[22:52:35.473][S][sensor]: 'Samsung Momentanleistung' >> 0.0 W
+[22:52:35.473][S][sensor]: 'Samsung Strom' >> 0.00 A
+[22:52:35.474][S][sensor]: 'Samsung Spannung' >> 0.0 V
+[22:52:35.474][S][sensor]: 'Samsung Energie' >> 0.060 kWh
+[22:52:35.518][D][samsung_ac:790]: RECV: {src:c8;dst:ad;cmd:d1;raw:fe000000000000004a}
+[22:52:35.583][D][samsung_ac:790]: RECV: {src:c8;dst:00;cmd:f3;commandF3:{inverter_max_frequency[Hz]:62; inverter_total_capacity_requirement[kW]:0.000000; inverter_current[ADC]:0.800000; inverter_voltage[VDC]:0.000000; inverter_power[W]:0.000000}}
+[22:52:35.618][D][samsung_ac:790]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:20°C; room_temp:17°C; pipe_in:10°C; pipe_out:12°C; power:1; wind_direction:26; fanspeed:0; mode:22}}
+[22:52:35.722][S][sensor]: 'Samsung Verdampfer Eintritt' >> 10.0 °C
+[22:52:35.722][S][sensor]: 'Samsung Verdampfer Austritt' >> 12.0 °C
+[22:52:35.722][S][number]: 'Samsung Solltemperatur' >> 20.00
+[22:52:35.723][S][climate]: 'Samsung Klima' >>
+[22:52:35.723][S][climate]:   Mode: HEAT_COOL
+[22:52:35.723][S][climate]:   Fan Mode: AUTO
+[22:52:35.723][S][climate]:   Swing Mode: VERTICAL
+[22:52:35.723][S][climate]:   Current Temperature: 17.00°C
+[22:52:35.723][S][climate]:   Target Temperature: 20.00°C
+[22:52:35.723][S][sensor]: 'Samsung Innentemperatur' >> 17.0 °C
+[22:52:35.723][S][select]: 'Samsung Betriebsart' >> Auto
+[22:52:35.859][D][samsung_ac:790]: RECV: {src:c8;dst:d0;cmd:c6;commandC6:{control_status:1}}
+[22:52:35.993][D][samsung_ac:790]: RECV: {src:c8;dst:f0;cmd:8d;command8D:{inverter_current[A]:0.000000; inverter_voltage[V]:0.000000; inverter_power[W]:0.000000}}
+[22:52:36.094][S][sensor]: 'Samsung Momentanleistung' >> 0.0 W
+[22:52:36.094][S][sensor]: 'Samsung Strom' >> 0.00 A
+[22:52:36.094][S][sensor]: 'Samsung Spannung' >> 0.0 V
+[22:52:36.094][S][sensor]: 'Samsung Energie' >> 0.060 kWh
+[22:52:36.131][D][samsung_ac:790]: RECV: {src:c8;dst:ad;cmd:d1;raw:fe000000000000004a}
+[22:52:36.202][D][samsung_ac:790]: RECV: {src:c8;dst:00;cmd:f4;raw:4e009f0000000000ed}
+[22:52:36.229][D][samsung_ac:790]: RECV: {src:00;dst:c8;cmd:25;raw:0000000000000000ed}
+[22:52:36.472][D][samsung_ac:790]: RECV: {src:c8;dst:d0;cmd:c6;commandC6:{control_status:1}}
+[22:52:36.613][D][samsung_ac:790]: RECV: {src:c8;dst:f0;cmd:8d;command8D:{inverter_current[A]:0.000000; inverter_voltage[V]:0.000000; inverter_power[W]:0.000000}}
+[22:52:36.714][S][sensor]: 'Samsung Momentanleistung' >> 0.0 W
+[22:52:36.714][S][sensor]: 'Samsung Strom' >> 0.00 A
+[22:52:36.715][S][sensor]: 'Samsung Spannung' >> 0.0 V
+[22:52:36.715][S][sensor]: 'Samsung Energie' >> 0.060 kWh
+[22:52:36.752][D][samsung_ac:790]: RECV: {src:c8;dst:ad;cmd:d1;raw:fe000000000000004a}
+[22:52:36.822][D][samsung_ac:790]: RECV: {src:c8;dst:00;cmd:f8;raw:016c81731600230f95}
+[22:52:36.846][D][samsung_ac:790]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:20°C; room_temp:17°C; pipe_in:10°C; pipe_out:12°C; power:1; wind_direction:26; fanspeed:0; mode:22}}
+[22:52:36.954][S][sensor]: 'Samsung Verdampfer Eintritt' >> 10.0 °C
+[22:52:36.954][S][sensor]: 'Samsung Verdampfer Austritt' >> 12.0 °C
+[22:52:36.954][S][number]: 'Samsung Solltemperatur' >> 20.00
+[22:52:36.955][S][climate]: 'Samsung Klima' >>
+[22:52:36.955][S][climate]:   Mode: HEAT_COOL
+[22:52:36.955][S][climate]:   Fan Mode: AUTO
+[22:52:36.955][S][climate]:   Swing Mode: VERTICAL
+[22:52:36.955][S][climate]:   Current Temperature: 17.00°C
+[22:52:36.955][S][climate]:   Target Temperature: 20.00°C
+[22:52:36.955][S][sensor]: 'Samsung Innentemperatur' >> 17.0 °C
+[22:52:36.955][S][select]: 'Samsung Betriebsart' >> Auto
+[22:52:37.092][D][samsung_ac:790]: RECV: {src:c8;dst:d0;cmd:c6;commandC6:{control_status:1}}
+[22:52:37.235][D][samsung_ac:790]: RECV: {src:c8;dst:f0;cmd:8d;command8D:{inverter_current[A]:0.000000; inverter_voltage[V]:0.000000; inverter_power[W]:0.000000}}
+[22:52:37.335][S][sensor]: 'Samsung Momentanleistung' >> 0.0 W
+[22:52:37.335][S][sensor]: 'Samsung Strom' >> 0.00 A
+[22:52:37.336][S][sensor]: 'Samsung Spannung' >> 0.0 V
+[22:52:37.336][S][sensor]: 'Samsung Energie' >> 0.060 kWh
+[22:52:37.375][D][samsung_ac:790]: RECV: {src:c8;dst:ad;cmd:d1;raw:fe000000000000004a}
+[22:52:37.442][D][samsung_ac:790]: RECV: {src:c8;dst:00;cmd:f5;raw:a03c645a5036007f86}
+[22:52:37.464][D][samsung_ac:790]: RECV: {src:00;dst:c8;cmd:28;raw:0100000100000002e2}
+[22:52:37.584][W][samsung_ac:027]: update
+[22:52:37.584][D][device_state_tracker:046]: No change in value for device: 00
+[22:52:37.584][C][samsung_ac:057]: Configured devices: 00, c8
+[22:52:37.584][C][samsung_ac:069]: Discovered devices:
+[22:52:37.584][C][samsung_ac:070]:   Outdoor: c8
+[22:52:37.598][C][samsung_ac:071]:   Indoor:  00
+[22:52:37.713][D][samsung_ac:790]: RECV: {src:c8;dst:d0;cmd:c6;commandC6:{control_status:1}}
+[22:52:37.869][D][samsung_ac:790]: RECV: {src:c8;dst:f0;cmd:8d;command8D:{inverter_current[A]:0.000000; inverter_voltage[V]:0.000000; inverter_power[W]:0.000000}}
+[22:52:37.972][S][sensor]: 'Samsung Momentanleistung' >> 0.0 W
+[22:52:37.972][S][sensor]: 'Samsung Strom' >> 0.00 A
+[22:52:37.972][S][sensor]: 'Samsung Spannung' >> 0.0 V
+[22:52:37.972][S][sensor]: 'Samsung Energie' >> 0.060 kWh
+[22:52:37.992][D][samsung_ac:790]: RECV: {src:c8;dst:ad;cmd:d1;raw:fe000000000000004a}
+[22:52:38.076][D][samsung_ac:790]: RECV: {src:c8;dst:00;cmd:c5;raw:00008700000000008a}
+[22:52:38.086][D][samsung_ac:790]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:20°C; room_temp:17°C; pipe_in:10°C; pipe_out:12°C; power:1; wind_direction:26; fanspeed:0; mode:22}}
+[22:52:38.196][S][sensor]: 'Samsung Verdampfer Eintritt' >> 10.0 °C
+[22:52:38.196][S][sensor]: 'Samsung Verdampfer Austritt' >> 12.0 °C
+[22:52:38.196][S][number]: 'Samsung Solltemperatur' >> 20.00
+[22:52:38.196][S][climate]: 'Samsung Klima' >>
+[22:52:38.196][S][climate]:   Mode: HEAT_COOL
+[22:52:38.196][S][climate]:   Fan Mode: AUTO
+[22:52:38.196][S][climate]:   Swing Mode: VERTICAL
+[22:52:38.196][S][climate]:   Current Temperature: 17.00°C
+[22:52:38.196][S][climate]:   Target Temperature: 20.00°C
+[22:52:38.197][S][sensor]: 'Samsung Innentemperatur' >> 17.0 °C
+[22:52:38.197][S][select]: 'Samsung Betriebsart' >> Auto
+[22:52:38.335][D][samsung_ac:790]: RECV: {src:c8;dst:d0;cmd:c6;commandC6:{control_status:1}}
+[22:52:38.483][D][samsung_ac:790]: RECV: {src:c8;dst:f0;cmd:8d;command8D:{inverter_current[A]:0.000000; inverter_voltage[V]:0.000000; inverter_power[W]:0.000000}}
+[22:52:38.588][S][sensor]: 'Samsung Momentanleistung' >> 0.0 W
+[22:52:38.589][S][sensor]: 'Samsung Strom' >> 0.00 A
+[22:52:38.589][S][sensor]: 'Samsung Spannung' >> 0.0 V
+[22:52:38.589][S][sensor]: 'Samsung Energie' >> 0.060 kWh
+[22:52:38.622][D][samsung_ac:790]: RECV: {src:c8;dst:ad;cmd:d1;raw:fe000000000000004a}
+[22:52:38.687][D][samsung_ac:790]: RECV: {src:c8;dst:00;cmd:c9;raw:00114075a6b5000137}
+[22:52:38.707][D][samsung_ac:790]: RECV: {src:00;dst:c8;cmd:2d;raw:0000000000000000e5}
+[22:52:38.953][D][samsung_ac:790]: RECV: {src:c8;dst:d0;cmd:c6;commandC6:{control_status:1}}
+[22:52:39.098][D][samsung_ac:790]: RECV: {src:c8;dst:f0;cmd:8d;command8D:{inverter_current[A]:0.000000; inverter_voltage[V]:0.000000; inverter_power[W]:0.000000}}
+[22:52:39.202][S][sensor]: 'Samsung Momentanleistung' >> 0.0 W
+[22:52:39.202][S][sensor]: 'Samsung Strom' >> 0.00 A
+[22:52:39.202][S][sensor]: 'Samsung Spannung' >> 0.0 V
+[22:52:39.202][S][sensor]: 'Samsung Energie' >> 0.060 kWh
+[22:52:39.234][D][samsung_ac:790]: RECV: {src:c8;dst:ad;cmd:d1;raw:fe000000000000004a}
+[22:52:39.304][D][samsung_ac:790]: RECV: {src:c8;dst:00;cmd:a9;raw:0000008f00000000ee}
+[22:52:39.338][D][samsung_ac:790]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:20°C; room_temp:17°C; pipe_in:10°C; pipe_out:12°C; power:1; wind_direction:26; fanspeed:0; mode:22}}
+[22:52:39.440][S][sensor]: 'Samsung Verdampfer Eintritt' >> 10.0 °C
+[22:52:39.441][S][sensor]: 'Samsung Verdampfer Austritt' >> 12.0 °C
+[22:52:39.441][S][number]: 'Samsung Solltemperatur' >> 20.00
+[22:52:39.441][S][climate]: 'Samsung Klima' >>
+[22:52:39.441][S][climate]:   Mode: HEAT_COOL
+[22:52:39.441][S][climate]:   Fan Mode: AUTO
+[22:52:39.441][S][climate]:   Swing Mode: VERTICAL
+[22:52:39.441][S][climate]:   Current Temperature: 17.00°C
+[22:52:39.441][S][climate]:   Target Temperature: 20.00°C
+[22:52:39.442][S][sensor]: 'Samsung Innentemperatur' >> 17.0 °C
+[22:52:39.442][S][select]: 'Samsung Betriebsart' >> Auto
+[22:52:39.573][D][samsung_ac:790]: RECV: {src:c8;dst:d0;cmd:c6;commandC6:{control_status:1}}
+[22:52:39.715][D][samsung_ac:790]: RECV: {src:c8;dst:f0;cmd:8d;command8D:{inverter_current[A]:0.000000; inverter_voltage[V]:0.000000; inverter_power[W]:0.000000}}
+[22:52:39.816][S][sensor]: 'Samsung Momentanleistung' >> 0.0 W
+[22:52:39.816][S][sensor]: 'Samsung Strom' >> 0.00 A
+[22:52:39.817][S][sensor]: 'Samsung Spannung' >> 0.0 V
+[22:52:39.817][S][sensor]: 'Samsung Energie' >> 0.060 kWh
+[22:52:39.853][D][samsung_ac:790]: RECV: {src:c8;dst:ad;cmd:d1;raw:fe000000000000004a}
+[22:52:39.924][D][samsung_ac:790]: RECV: {src:c8;dst:00;cmd:8f;raw:0000ce006e00eb000c}
+[22:52:39.952][D][samsung_ac:790]: RECV: {src:00;dst:c8;cmd:1c;raw:0504290000000000fc}
+[22:52:40.194][D][samsung_ac:790]: RECV: {src:c8;dst:d0;cmd:c6;commandC6:{control_status:1}}
+[22:52:40.335][D][samsung_ac:790]: RECV: {src:c8;dst:f0;cmd:8d;command8D:{inverter_current[A]:0.000000; inverter_voltage[V]:0.000000; inverter_power[W]:0.000000}}
+[22:52:40.436][S][sensor]: 'Samsung Momentanleistung' >> 0.0 W
+[22:52:40.436][S][sensor]: 'Samsung Strom' >> 0.00 A
+[22:52:40.437][S][sensor]: 'Samsung Spannung' >> 0.0 V
+[22:52:40.437][S][sensor]: 'Samsung Energie' >> 0.060 kWh
+[22:52:40.473][D][samsung_ac:790]: RECV: {src:c8;dst:ad;cmd:d1;raw:fe000000000000004a}
+[22:52:40.544][D][samsung_ac:790]: RECV: {src:c8;dst:00;cmd:ef;raw:2f3b011f00013f0013}
+[22:52:40.567][D][samsung_ac:790]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:20°C; room_temp:17°C; pipe_in:10°C; pipe_out:12°C; power:1; wind_direction:26; fanspeed:0; mode:22}}
+[22:52:40.674][S][sensor]: 'Samsung Verdampfer Eintritt' >> 10.0 °C
+[22:52:40.674][S][sensor]: 'Samsung Verdampfer Austritt' >> 12.0 °C
+[22:52:40.674][S][number]: 'Samsung Solltemperatur' >> 20.00
+[22:52:40.675][S][climate]: 'Samsung Klima' >>
+[22:52:40.675][S][climate]:   Mode: HEAT_COOL
+[22:52:40.675][S][climate]:   Fan Mode: AUTO
+[22:52:40.675][S][climate]:   Swing Mode: VERTICAL
+[22:52:40.675][S][climate]:   Current Temperature: 17.00°C
+[22:52:40.675][S][climate]:   Target Temperature: 20.00°C
+[22:52:40.675][S][sensor]: 'Samsung Innentemperatur' >> 17.0 °C
+[22:52:40.675][S][select]: 'Samsung Betriebsart' >> Auto
+[22:52:40.814][D][samsung_ac:790]: RECV: {src:c8;dst:d0;cmd:c6;commandC6:{control_status:1}}
+[22:52:40.960][D][samsung_ac:790]: RECV: {src:c8;dst:f0;cmd:8d;command8D:{inverter_current[A]:0.000000; inverter_voltage[V]:0.000000; inverter_power[W]:0.000000}}
+[22:52:41.056][S][sensor]: 'Samsung Momentanleistung' >> 0.0 W
+[22:52:41.056][S][sensor]: 'Samsung Strom' >> 0.00 A
+[22:52:41.056][S][sensor]: 'Samsung Spannung' >> 0.0 V
+[22:52:41.057][S][sensor]: 'Samsung Energie' >> 0.060 kWh
+[22:52:41.094][D][samsung_ac:790]: RECV: {src:c8;dst:ad;cmd:d1;raw:fe000000000000004a}
+[22:52:41.165][D][samsung_ac:790]: RECV: {src:c8;dst:00;cmd:c0;commandC0:{ou_operation_mode:88; ou_4way_valve:0; ou_hot_gas_bypass:0; ou_compressor:0; ou_ac_fan:0; ou_outdoor_temp:23°C; ou_discharge_temp:37°C; ou_condenser_mid_temp:27°C}}
+[22:52:41.187][D][samsung_ac:790]: RECV: {src:00;dst:c8;cmd:ef;raw:ff095e00000000008f}
+[22:52:41.282][S][sensor]: 'Samsung Außentemperatur' >> 23.0 °C
+[22:52:41.435][D][samsung_ac:790]: RECV: {src:c8;dst:d0;cmd:c6;commandC6:{control_status:1}}
+[22:52:41.593][D][samsung_ac:790]: RECV: {src:c8;dst:f0;cmd:8d;command8D:{inverter_current[A]:0.000000; inverter_voltage[V]:0.000000; inverter_power[W]:0.000000}}
+[22:52:41.676][S][sensor]: 'Samsung Momentanleistung' >> 0.0 W
+[22:52:41.676][S][sensor]: 'Samsung Strom' >> 0.00 A
+[22:52:41.676][S][sensor]: 'Samsung Spannung' >> 0.0 V
+[22:52:41.677][S][sensor]: 'Samsung Energie' >> 0.060 kWh
+[22:52:41.714][D][samsung_ac:790]: RECV: {src:c8;dst:ad;cmd:d1;raw:fe000000000000004a}
+[22:52:41.793][D][samsung_ac:790]: RECV: {src:c8;dst:00;cmd:c1;commandC1:{ou_sump_temp:127°F}}
+[22:52:41.807][D][samsung_ac:790]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:20°C; room_temp:17°C; pipe_in:10°C; pipe_out:12°C; power:1; wind_direction:26; fanspeed:0; mode:22}}
+[22:52:41.926][S][sensor]: 'Samsung Verdampfer Eintritt' >> 10.0 °C
+[22:52:41.926][S][sensor]: 'Samsung Verdampfer Austritt' >> 12.0 °C
+[22:52:41.926][S][number]: 'Samsung Solltemperatur' >> 20.00
+[22:52:41.927][S][climate]: 'Samsung Klima' >>
+[22:52:41.927][S][climate]:   Mode: HEAT_COOL
+[22:52:41.927][S][climate]:   Fan Mode: AUTO
+[22:52:41.927][S][climate]:   Swing Mode: VERTICAL
+[22:52:41.927][S][climate]:   Current Temperature: 17.00°C
+[22:52:41.927][S][climate]:   Target Temperature: 20.00°C
+[22:52:41.927][S][sensor]: 'Samsung Innentemperatur' >> 17.0 °C
+[22:52:41.927][S][select]: 'Samsung Betriebsart' >> Auto
+[22:52:42.067][D][samsung_ac:790]: RECV: {src:c8;dst:d0;cmd:c6;commandC6:{control_status:1}}
+[22:52:42.203][D][samsung_ac:790]: RECV: {src:c8;dst:f0;cmd:8d;command8D:{inverter_current[A]:0.000000; inverter_voltage[V]:0.000000; inverter_power[W]:0.000000}}
+[22:52:42.307][S][sensor]: 'Samsung Momentanleistung' >> 0.0 W
+[22:52:42.307][S][sensor]: 'Samsung Strom' >> 0.00 A
+[22:52:42.307][S][sensor]: 'Samsung Spannung' >> 0.0 V
+[22:52:42.307][S][sensor]: 'Samsung Energie' >> 0.060 kWh
+[22:52:42.334][D][samsung_ac:790]: RECV: {src:c8;dst:ad;cmd:d1;raw:fe000000000000004a}
+[22:52:42.407][D][samsung_ac:790]: RECV: {src:c8;dst:00;cmd:c2;raw:60000000000000006a}
+[22:52:42.427][D][samsung_ac:790]: RECV: {src:00;dst:c8;cmd:40;raw:20000000601500409d}
+[22:52:42.677][D][samsung_ac:790]: RECV: {src:c8;dst:d0;cmd:c6;commandC6:{control_status:1}}
+[22:52:42.817][D][samsung_ac:790]: RECV: {src:c8;dst:f0;cmd:8d;command8D:{inverter_current[A]:0.000000; inverter_voltage[V]:0.000000; inverter_power[W]:0.000000}}
+[22:52:42.919][S][sensor]: 'Samsung Momentanleistung' >> 0.0 W
+[22:52:42.920][S][sensor]: 'Samsung Strom' >> 0.00 A
+[22:52:42.920][S][sensor]: 'Samsung Spannung' >> 0.0 V
+[22:52:42.920][S][sensor]: 'Samsung Energie' >> 0.060 kWh
+[22:52:42.955][D][samsung_ac:790]: RECV: {src:c8;dst:ad;cmd:d1;raw:fe000000000000004a}
+[22:52:43.024][D][samsung_ac:790]: RECV: {src:c8;dst:00;cmd:c3;raw:00000020001000003b}
+[22:52:43.048][D][samsung_ac:790]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:20°C; room_temp:17°C; pipe_in:10°C; pipe_out:12°C; power:1; wind_direction:26; fanspeed:0; mode:22}}
+[22:52:43.154][S][sensor]: 'Samsung Verdampfer Eintritt' >> 10.0 °C
+[22:52:43.155][S][sensor]: 'Samsung Verdampfer Austritt' >> 12.0 °C
+[22:52:43.155][S][number]: 'Samsung Solltemperatur' >> 20.00
+[22:52:43.156][S][climate]: 'Samsung Klima' >>
+[22:52:43.156][S][climate]:   Mode: HEAT_COOL
+[22:52:43.156][S][climate]:   Fan Mode: AUTO
+[22:52:43.156][S][climate]:   Swing Mode: VERTICAL
+[22:52:43.156][S][climate]:   Current Temperature: 17.00°C
+[22:52:43.156][S][climate]:   Target Temperature: 20.00°C
+[22:52:43.157][S][sensor]: 'Samsung Innentemperatur' >> 17.0 °C
+[22:52:43.157][S][select]: 'Samsung Betriebsart' >> Auto
+[22:52:43.295][D][samsung_ac:790]: RECV: {src:c8;dst:d0;cmd:c6;commandC6:{control_status:1}}
+[22:52:43.438][D][samsung_ac:790]: RECV: {src:c8;dst:f0;cmd:8d;command8D:{inverter_current[A]:0.000000; inverter_voltage[V]:0.000000; inverter_power[W]:0.000000}}
+[22:52:43.539][S][sensor]: 'Samsung Momentanleistung' >> 0.0 W
+[22:52:43.539][S][sensor]: 'Samsung Strom' >> 0.00 A
+[22:52:43.539][S][sensor]: 'Samsung Spannung' >> 0.0 V
+[22:52:43.539][S][sensor]: 'Samsung Energie' >> 0.060 kWh
+[22:52:43.576][D][samsung_ac:790]: RECV: {src:c8;dst:ad;cmd:d1;raw:fe000000000000004a}
+[22:52:43.645][D][samsung_ac:790]: RECV: {src:c8;dst:00;cmd:80;raw:00000050022000003a}
+[22:52:43.669][D][samsung_ac:790]: RECV: {src:00;dst:c8;cmd:21;raw:0300004700000000ad}
+[22:52:43.915][D][samsung_ac:790]: RECV: {src:c8;dst:d0;cmd:c6;commandC6:{control_status:1}}
+[22:52:44.058][D][samsung_ac:790]: RECV: {src:c8;dst:f0;cmd:8d;command8D:{inverter_current[A]:0.000000; inverter_voltage[V]:0.000000; inverter_power[W]:0.000000}}
+[22:52:44.160][S][sensor]: 'Samsung Momentanleistung' >> 0.0 W
+[22:52:44.160][S][sensor]: 'Samsung Strom' >> 0.00 A
+[22:52:44.160][S][sensor]: 'Samsung Spannung' >> 0.0 V
+[22:52:44.161][S][sensor]: 'Samsung Energie' >> 0.060 kWh
+[22:52:44.195][D][samsung_ac:790]: RECV: {src:c8;dst:ad;cmd:d1;raw:fe000000000000004a}
+[22:52:44.266][D][samsung_ac:790]: RECV: {src:c8;dst:00;cmd:82;raw:020000000000000048}
+[22:52:44.288][D][samsung_ac:790]: RECV: {src:00;dst:c8;cmd:20;command20:{target_temp:20°C; room_temp:17°C; pipe_in:10°C; pipe_out:12°C; power:1; wind_direction:26; fanspeed:0; mode:22}}
+[22:52:44.394][S][sensor]: 'Samsung Verdampfer Eintritt' >> 10.0 °C
+[22:52:44.394][S][sensor]: 'Samsung Verdampfer Austritt' >> 12.0 °C
+[22:52:44.394][S][number]: 'Samsung Solltemperatur' >> 20.00
+[22:52:44.395][S][climate]: 'Samsung Klima' >>
+[22:52:44.395][S][climate]:   Mode: HEAT_COOL
+[22:52:44.395][S][climate]:   Fan Mode: AUTO
+[22:52:44.395][S][climate]:   Swing Mode: VERTICAL
+[22:52:44.395][S][climate]:   Current Temperature: 17.00°C
+[22:52:44.395][S][climate]:   Target Temperature: 20.00°C
+[22:52:44.396][S][sensor]: 'Samsung Innentemperatur' >> 17.0 °C
+[22:52:44.396][S][select]: 'Samsung Betriebsart' >> Auto
+[22:52:44.536][D][samsung_ac:790]: RECV: {src:c8;dst:d0;cmd:c6;commandC6:{control_status:1}}
+[22:52:44.678][D][samsung_ac:790]: RECV: {src:c8;dst:f0;cmd:8d;command8D:{inverter_current[A]:0.000000; inverter_voltage[V]:0.000000; inverter_power[W]:0.000000}}
