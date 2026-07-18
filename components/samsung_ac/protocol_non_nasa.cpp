@@ -124,6 +124,14 @@ namespace esphome
         bool controller_registered = false;
         bool indoor_unit_awake = true;
 
+        static void decode_electrical_telemetry(uint8_t raw_current, uint8_t raw_voltage,
+                                                float &current_a, float &voltage_v, float &power_w)
+        {
+            current_a = (float)raw_current / 10;
+            voltage_v = (float)raw_voltage * 2;
+            power_w = current_a * 0.1f * voltage_v;
+        }
+
         uint8_t build_checksum(std::vector<uint8_t> &data)
         {
             uint8_t sum = data[1];
@@ -433,9 +441,10 @@ namespace esphome
                 //   - Published power = 240W
                 //   - Verification: 1A × 240V = 240W ✓
                 //
-                command8D.inverter_current_a = (float)data[8] / 10;                                              // Current in Amps (raw value / 10)
-                command8D.inverter_voltage_v = (float)data[10] * 2;                                              // Voltage in Volts (raw value * 2)
-                command8D.inverter_power_w = command8D.inverter_current_a * 0.1f * command8D.inverter_voltage_v; // Power in Watts
+                decode_electrical_telemetry(data[8], data[10],
+                                            command8D.inverter_current_a,
+                                            command8D.inverter_voltage_v,
+                                            command8D.inverter_power_w);
                 return {DecodeResultType::Processed, 14};
 
             case NonNasaCommand::CmdF0:
@@ -461,9 +470,10 @@ namespace esphome
             case NonNasaCommand::CmdF3:
                 commandF3.inverter_max_frequency_hz = data[4];
                 commandF3.inverter_total_capacity_requirement_kw = (float)data[5] / 10;
-                commandF3.inverter_current_a = (float)data[8] / 10;
-                commandF3.inverter_voltage_v = (float)data[9] * 2;
-                commandF3.inverter_power_w = commandF3.inverter_current_a * 0.1f * commandF3.inverter_voltage_v;
+                decode_electrical_telemetry(data[8], data[9],
+                                            commandF3.inverter_current_a,
+                                            commandF3.inverter_voltage_v,
+                                            commandF3.inverter_power_w);
                 return {DecodeResultType::Processed, 14};
 
             default:
