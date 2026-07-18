@@ -1055,6 +1055,33 @@ void test_capture_derived_parser_fixtures()
     }
 }
 
+void test_electrical_telemetry_command_byte_selection()
+{
+    std::cout << "test_electrical_telemetry_command_byte_selection" << std::endl;
+
+    const auto decode = [](NonNasaCommand command) {
+        auto frame = build_packet(0xc8, 0x00, static_cast<uint8_t>(command),
+                                  [](std::vector<uint8_t> &data) {
+                                      data[8] = 25;
+                                      data[9] = 86;
+                                      data[10] = 60;
+                                  });
+        NonNasaDataPacket packet;
+        assert(packet.decode(frame).type == DecodeResultType::Processed);
+        return packet;
+    };
+
+    auto cmd8d = decode(NonNasaCommand::Cmd8D);
+    assert(std::abs(cmd8d.command8D.inverter_current_a - 2.5f) < 0.01f);
+    assert(std::abs(cmd8d.command8D.inverter_voltage_v - 120.0f) < 0.01f);
+    assert(std::abs(cmd8d.command8D.inverter_power_w - 30.0f) < 0.01f);
+
+    auto cmdf3 = decode(NonNasaCommand::CmdF3);
+    assert(std::abs(cmdf3.commandF3.inverter_current_a - 2.5f) < 0.01f);
+    assert(std::abs(cmdf3.commandF3.inverter_voltage_v - 172.0f) < 0.01f);
+    assert(std::abs(cmdf3.commandF3.inverter_power_w - 43.0f) < 0.01f);
+}
+
 void test_non_nasa_multiple_addresses()
 {
     std::cout << "test_non_nasa_multiple_addresses" << std::endl;
@@ -2093,6 +2120,7 @@ int main(int argc, char *argv[])
     test_non_nasa_invalid_packets();
     test_non_nasa_raw_payload();
     test_capture_derived_parser_fixtures();
+    test_electrical_telemetry_command_byte_selection();
     
     // Medium priority: Multiple addresses test
     test_non_nasa_multiple_addresses();
