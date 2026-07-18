@@ -920,6 +920,34 @@ void test_non_nasa_invalid_packets()
     assert(decode_result2.bytes == 1);
 }
 
+void test_non_nasa_raw_payload()
+{
+    std::cout << "test_non_nasa_raw_payload" << std::endl;
+
+    const auto assert_raw_payload = [](uint8_t command) {
+        auto packet = build_packet(0xc8, 0x00, command, [](std::vector<uint8_t> &data) {
+            for (uint8_t i = 0; i < 8; i++)
+                data[4 + i] = 0x10 + i;
+        });
+
+        NonNasaDataPacket decoded;
+        auto result = decoded.decode(packet);
+        assert(result.type == DecodeResultType::Processed);
+        assert(decoded.commandRaw.length == 8);
+        for (uint8_t i = 0; i < decoded.commandRaw.length; i++)
+            assert(decoded.commandRaw.data[i] == packet[4 + i]);
+        assert(decoded.commandRaw.to_string() == "1011121314151617");
+        assert(packet[12] != packet[11]);
+
+        packet[12] ^= 0xFF;
+        result = decoded.decode(packet);
+        assert(result.type == DecodeResultType::Discard);
+    };
+
+    assert_raw_payload(0xa5); // Unknown command.
+    assert_raw_payload(static_cast<uint8_t>(NonNasaCommand::CmdF8));
+}
+
 void test_non_nasa_multiple_addresses()
 {
     std::cout << "test_non_nasa_multiple_addresses" << std::endl;
@@ -1956,6 +1984,7 @@ int main(int argc, char *argv[])
     // Medium priority: Edge cases
     test_non_nasa_edge_cases();
     test_non_nasa_invalid_packets();
+    test_non_nasa_raw_payload();
     
     // Medium priority: Multiple addresses test
     test_non_nasa_multiple_addresses();

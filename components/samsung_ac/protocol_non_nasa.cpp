@@ -467,7 +467,7 @@ namespace esphome
                 return {DecodeResultType::Processed, 14};
 
             default:
-                commandRaw.length = 14 - 4 - 1;
+                commandRaw.length = 8;
                 {
                     auto begin = data.begin() + 4;
                     std::copy(begin, begin + commandRaw.length, commandRaw.data);
