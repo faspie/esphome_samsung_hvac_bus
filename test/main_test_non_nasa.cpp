@@ -1,5 +1,6 @@
 #include "test_stuff.h"
 #include "../components/samsung_ac/protocol_non_nasa.h"
+#include <array>
 #include <functional>
 #include <cmath>
 #include <climits>
@@ -946,6 +947,112 @@ void test_non_nasa_raw_payload()
 
     assert_raw_payload(0xa5); // Unknown command.
     assert_raw_payload(static_cast<uint8_t>(NonNasaCommand::CmdF8));
+}
+
+void test_capture_derived_parser_fixtures()
+{
+    std::cout << "test_capture_derived_parser_fixtures" << std::endl;
+
+    struct CaptureFixture
+    {
+        const char *source;
+        uint8_t src;
+        uint8_t dst;
+        NonNasaCommand command;
+        std::array<uint8_t, 8> payload;
+        std::function<void(NonNasaDataPacket &)> verify;
+    };
+
+    // The capture corpus records decoded RECV output rather than original frame bytes.
+    // These payloads reproduce the recorded decoded values; bytes ignored by the
+    // current decoder remain zero and the test helper supplies a valid checksum.
+    const std::vector<CaptureFixture> fixtures = {
+        {"01-baseline-auto-16c.txt", 0x00, 0xc8, NonNasaCommand::Cmd20,
+         {71, 72, 65, 0xd0, 0xa2, 0, 0, 67},
+         [](NonNasaDataPacket &packet) {
+             assert_temperature(packet.command20.target_temp, TemperatureUnit::Celsius, 16, 16.0f);
+             assert_temperature(packet.command20.room_temp, TemperatureUnit::Celsius, 17, 17.0f);
+             assert_temperature(packet.command20.pipe_in, TemperatureUnit::Celsius, 10, 10.0f);
+             assert_temperature(packet.command20.pipe_out, TemperatureUnit::Celsius, 12, 12.0f);
+             assert(packet.command20.wind_direction == NonNasaWindDirection::Vertical);
+             assert(packet.command20.fanspeed == NonNasaFanspeed::Auto);
+             assert(packet.command20.mode == NonNasaMode::Auto);
+             assert(packet.command20.power);
+         }},
+        {"01-baseline-auto-16c.txt", 0xc8, 0x00, NonNasaCommand::CmdC0,
+         {0x89, 0, 0x04, 0, 78, 0, 92, 82},
+         [](NonNasaDataPacket &packet) {
+             assert(packet.commandC0.outdoor_unit_operation_mode == 0x89);
+             assert(packet.commandC0.outdoor_unit_compressor);
+             assert_temperature(packet.commandC0.outdoor_unit_outdoor_temp, TemperatureUnit::Celsius, 23, 23.0f);
+             assert_temperature(packet.commandC0.outdoor_unit_discharge_temp, TemperatureUnit::Celsius, 37, 37.0f);
+             assert_temperature(packet.commandC0.outdoor_unit_condenser_mid_temp, TemperatureUnit::Celsius, 27, 27.0f);
+         }},
+        {"01-baseline-auto-16c.txt", 0xc8, 0x00, NonNasaCommand::CmdC1,
+         {0, 0, 0, 0, 0xff, 0, 0, 0},
+         [](NonNasaDataPacket &packet) {
+             assert_temperature(packet.commandC1.outdoor_unit_sump_temp,
+                                TemperatureUnit::Fahrenheit, 127, 52.77778f);
+         }},
+        {"01-baseline-auto-16c.txt", 0xc8, 0xd0, NonNasaCommand::CmdC6,
+         {1, 0, 0, 0, 0, 0, 0, 0},
+         [](NonNasaDataPacket &packet) {
+             assert(packet.commandC6.control_status);
+         }},
+        {"01-baseline-auto-16c.txt", 0xc8, 0xf0, NonNasaCommand::Cmd8D,
+         {0, 0, 0, 0, 171, 0, 123, 0},
+         [](NonNasaDataPacket &packet) {
+             assert(std::abs(packet.command8D.inverter_current_a - 17.1f) < 0.01f);
+             assert(std::abs(packet.command8D.inverter_voltage_v - 246.0f) < 0.01f);
+             assert(std::abs(packet.command8D.inverter_power_w - 420.66f) < 0.01f);
+         }},
+        {"05-cool-fan-auto-low-high.txt", 0xc8, 0x00, NonNasaCommand::CmdF0,
+         {0, 20, 18, 18, 0, 0, 0, 0},
+         [](NonNasaDataPacket &packet) {
+             assert(packet.commandF0.inverter_order_frequency_hz == 20);
+             assert(packet.commandF0.inverter_target_frequency_hz == 18);
+             assert(packet.commandF0.inverter_current_frequency_hz == 18);
+             assert(packet.commandF0.outdoor_unit_error_code == 0);
+         }},
+        {"05-cool-fan-auto-low-high.txt", 0xc8, 0x00, NonNasaCommand::CmdF1,
+         {0x00, 0x87, 0x12, 0x02, 0x50, 0x00, 0x00, 0x80},
+         [](NonNasaDataPacket &packet) {
+             assert(packet.commandF1.outdoor_unit_EEV_A == 135);
+             assert(packet.commandF1.outdoor_unit_EEV_B == 4610);
+             assert(packet.commandF1.outdoor_unit_EEV_C == 20480);
+             assert(packet.commandF1.outdoor_unit_EEV_D == 128);
+         }},
+        {"05-cool-fan-auto-low-high.txt", 0xc8, 0x00, NonNasaCommand::CmdF3,
+         {24, 21, 0, 0, 6, 0, 0, 0},
+         [](NonNasaDataPacket &packet) {
+             assert(packet.commandF3.inverter_max_frequency_hz == 24);
+             assert(std::abs(packet.commandF3.inverter_total_capacity_requirement_kw - 2.1f) < 0.01f);
+             assert(std::abs(packet.commandF3.inverter_current_a - 0.6f) < 0.01f);
+             assert(std::abs(packet.commandF3.inverter_voltage_v) < 0.01f);
+             assert(std::abs(packet.commandF3.inverter_power_w) < 0.01f);
+         }},
+    };
+
+    for (const auto &fixture : fixtures)
+    {
+        assert(fixture.source != nullptr);
+        auto frame = build_packet(fixture.src, fixture.dst, static_cast<uint8_t>(fixture.command),
+                                  [&fixture](std::vector<uint8_t> &data) {
+                                      std::copy(fixture.payload.begin(), fixture.payload.end(), data.begin() + 4);
+                                  });
+        NonNasaDataPacket packet;
+        auto result = packet.decode(frame);
+        assert(result.type == DecodeResultType::Processed);
+        assert(result.bytes == 14);
+        assert(packet.src == long_to_hex(fixture.src));
+        assert(packet.dst == long_to_hex(fixture.dst));
+        assert(packet.cmd == fixture.command);
+        fixture.verify(packet);
+
+        frame[12] ^= 0x01;
+        result = packet.decode(frame);
+        assert(result.type == DecodeResultType::Discard);
+    }
 }
 
 void test_non_nasa_multiple_addresses()
@@ -1985,6 +2092,7 @@ int main(int argc, char *argv[])
     test_non_nasa_edge_cases();
     test_non_nasa_invalid_packets();
     test_non_nasa_raw_payload();
+    test_capture_derived_parser_fixtures();
     
     // Medium priority: Multiple addresses test
     test_non_nasa_multiple_addresses();
