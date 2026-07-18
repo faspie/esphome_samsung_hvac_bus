@@ -1,0 +1,369 @@
+schema_version: 1
+protocol:
+  name: Samsung NonNASA
+  transport: F1/F2 RS-485
+  publication_status: community_reverse_engineering
+  write_policy: >-
+    Descriptive only. This specification does not authorize writes to undocumented,
+    hypothesis-level or unknown fields.
+  frame_length_bytes: 14
+  byte_numbering: zero_based_frame_offset
+  bit_numbering: msb_to_lsb
+  confidence_levels:
+    - Confirmed
+    - Strong evidence
+    - Hypothesis
+    - Unknown
+  evidence_policy: >-
+    Captures establish observations; controlled captures establish field behavior;
+    code, tests, and history establish repository behavior but do not alone prove
+    vendor semantics.
+  capture_format_limitation: >-
+    The 2026-07-16 corpus contains decoded log records rather than original raw frames
+    for decoded commands. Capture-derived tests are not byte-for-byte capture replays.
+
+sources:
+  implementation:
+    - components/samsung_ac/protocol_non_nasa.h
+    - components/samsung_ac/protocol_non_nasa.cpp
+  tests:
+    - test/main_test_non_nasa.cpp
+  research:
+    - docs/research/PROJECT.md
+    - docs/research/external-room-temperature-research.md
+  captures:
+    root: captures/non_nasa/ar09mxpdawk/2026-07-16
+    files:
+      baseline: 01-baseline-auto-16c.txt
+      target_from_esphome: 02-ha-target-20c.txt
+      target_from_ir: 03-ir-remote-target-16c.txt
+      fan_auto_experiment: 04-fan-test-auto-mode.txt
+      mode_and_fan_experiment: 05-cool-fan-auto-low-high.txt
+  history:
+    room_temperature_copy: e380738
+    controller_registration: e5118bf
+    command_f0_decode: 595b416
+    command_f1_decode: 50f711c
+    swing_support: 62cae6f
+    command_c0_publication: a544940
+    command_8d_publication: 917d95a
+
+frame:
+  fields:
+    - byte: 0
+      bit_range: "7:0"
+      name: start_marker
+      units: null
+      scaling: identity
+      enum_values: {"0x32": start}
+      source_evidence: [implementation, tests, captures]
+      confidence: Confirmed
+      implementation_status: validated
+    - byte: 1
+      bit_range: "7:0"
+      name: source_address
+      units: address
+      scaling: identity
+      enum_values: {"0x00": observed_indoor, "0xC8": observed_outdoor, "0xD0": repository_controller}
+      source_evidence: [implementation, captures]
+      confidence: Confirmed
+      implementation_status: decoded
+    - byte: 2
+      bit_range: "7:0"
+      name: destination_address
+      units: address
+      scaling: identity
+      enum_values: {"0x00": observed_indoor, "0xC8": observed_outdoor, "0xD0": repository_controller, "0xAD": observed_broadcast, "0xF0": unknown_receiver}
+      source_evidence: [implementation, captures]
+      confidence: Confirmed
+      implementation_status: decoded
+    - byte: 3
+      bit_range: "7:0"
+      name: command
+      units: command_id
+      scaling: identity
+      enum_values: {}
+      source_evidence: [implementation, captures]
+      confidence: Confirmed
+      implementation_status: decoded
+    - byte: 12
+      bit_range: "7:0"
+      name: checksum
+      units: null
+      scaling: xor_bytes_1_through_11
+      enum_values: {}
+      source_evidence: [implementation, tests]
+      confidence: Confirmed
+      implementation_status: validated
+    - byte: 13
+      bit_range: "7:0"
+      name: end_marker
+      units: null
+      scaling: identity
+      enum_values: {"0x34": end}
+      source_evidence: [implementation, tests, captures]
+      confidence: Confirmed
+      implementation_status: validated
+
+encodings:
+  received_temperature:
+    byte: command_specific
+    bit_range: "7:0"
+    name: received_temperature
+    units: degree_C_or_degree_F
+    scaling:
+      bit_7_clear: raw_minus_55_degree_C
+      bit_7_set: raw_minus_128_degree_F
+    enum_values: {}
+    source_evidence: [implementation, tests, history]
+    confidence: Strong evidence
+    implementation_status: decoded
+
+commands:
+  "0x20":
+    name: indoor_state_status
+    direction: indoor_to_outdoor
+    sender: indoor
+    receiver: outdoor
+    command_confidence: Confirmed
+    implementation_status: decoded_and_consumed
+    captures: [baseline, target_from_esphome, target_from_ir, fan_auto_experiment, mode_and_fan_experiment]
+    fields:
+      - {byte: 4, bit_range: "7:0", name: target_temperature, units: received_temperature, scaling: received_temperature, enum_values: {}, source_evidence: [implementation, tests, captures_target_changes], confidence: Confirmed, implementation_status: decoded_published_and_request_matched}
+      - {byte: 5, bit_range: "7:0", name: room_temperature, units: received_temperature, scaling: received_temperature, enum_values: {}, source_evidence: [implementation, tests, captures_independent_room_change], confidence: Strong evidence, implementation_status: decoded_published_and_copied_to_0xB0}
+      - {byte: 6, bit_range: "7:0", name: pipe_in_temperature, units: received_temperature, scaling: received_temperature, enum_values: {}, source_evidence: [implementation, tests], confidence: Strong evidence, implementation_status: decoded_and_published_as_indoor_eva_in}
+      - {byte: 7, bit_range: "7:3", name: wind_direction, units: enum, scaling: identity, enum_values: {"0x00": normalized_to_stop_by_implementation, "0x1A": vertical, "0x1B": horizontal, "0x1C": four_way, "0x1F": stop}, source_evidence: [implementation, tests, captures_swing_change, history_swing_support], confidence: Confirmed, implementation_status: decoded_published_and_request_matched}
+      - {byte: 7, bit_range: "2:0", name: fan_speed, units: enum, scaling: identity, enum_values: {"0x00": auto, "0x02": low, "0x04": medium, "0x05": high, "0x06": fresh}, source_evidence: [implementation, tests, captures_fan_changes], confidence: Strong evidence, implementation_status: decoded_published_and_request_matched}
+      - {byte: 8, bit_range: "7", name: power, units: boolean, scaling: zero_false_nonzero_true, enum_values: {"0": off, "1": on}, source_evidence: [implementation, tests, history], confidence: Strong evidence, implementation_status: decoded_published_and_request_matched}
+      - {byte: 8, bit_range: "6", name: unknown_byte_8_bit_6, units: null, scaling: identity, enum_values: {}, source_evidence: [implementation_ignored], confidence: Unknown, implementation_status: ignored}
+      - {byte: 8, bit_range: "5:0", name: operating_mode, units: enum, scaling: identity, enum_values: {"0x01": heat, "0x02": cool, "0x04": dry, "0x08": fan, "0x21": auto_heat, "0x22": auto}, source_evidence: [implementation, tests, captures_mode_changes], confidence: Strong evidence, implementation_status: decoded_published_and_request_matched}
+      - {byte: 9, bit_range: "7:0", name: unknown_byte_9, units: null, scaling: identity, enum_values: {}, source_evidence: [captures, implementation_ignored], confidence: Unknown, implementation_status: ignored}
+      - {byte: 10, bit_range: "7:0", name: unknown_byte_10, units: null, scaling: identity, enum_values: {}, source_evidence: [captures, implementation_ignored], confidence: Unknown, implementation_status: ignored}
+      - {byte: 11, bit_range: "7:0", name: pipe_out_temperature, units: received_temperature, scaling: received_temperature, enum_values: {}, source_evidence: [implementation, tests], confidence: Strong evidence, implementation_status: decoded_and_published_as_indoor_eva_out}
+    missing_information: [byte_8_bit_6, bytes_9_and_10, complete_enum_validation, external_temperature_source_semantics]
+
+  "0x54":
+    name: control_acknowledgement
+    direction: indoor_to_controller
+    sender: indoor
+    receiver: controller_0xD0
+    command_confidence: Strong evidence
+    implementation_status: raw_payload_consumed_as_queue_ack
+    captures: []
+    fields:
+      - {byte: "4-11", bit_range: "7:0", name: acknowledgement_payload, units: null, scaling: identity, enum_values: {}, source_evidence: [implementation_comment, tests, history], confidence: Unknown, implementation_status: stored_raw_not_compared}
+    missing_information: [paired_raw_0xB0_and_0x54_capture, correlation_rules, failure_values]
+
+  "0xB0":
+    name: control_request
+    direction: controller_to_indoor
+    sender: controller_0xD0
+    receiver: addressed_indoor
+    command_confidence: Confirmed
+    implementation_status: encoded_only
+    captures: []
+    fields:
+      - {byte: 4, bit_range: "7:0", name: wind_direction, units: enum, scaling: identity, enum_values: {"0x1A": vertical, "0x1B": horizontal, "0x1C": four_way, "0x1F": stop}, source_evidence: [implementation, tests, history_swing_support], confidence: Strong evidence, implementation_status: encoded}
+      - {byte: 5, bit_range: "7:0", name: room_temperature_copy, units: degree_C_or_degree_F, scaling: celsius_numeric_value_or_fahrenheit_value_minus_59, enum_values: {}, source_evidence: [implementation, tests, history_room_temperature_copy], confidence: Strong evidence, implementation_status: encoded_from_latest_0x20_not_publicly_writable}
+      - {byte: 6, bit_range: "7:5", name: requested_fan_speed, units: enum, scaling: identity, enum_values: {"0b000": auto, "0b010": low, "0b100": medium, "0b101": high_or_fresh}, source_evidence: [implementation, tests, history], confidence: Strong evidence, implementation_status: encoded}
+      - {byte: 6, bit_range: "4:0", name: requested_target_temperature, units: degree_C_or_degree_F, scaling: celsius_numeric_value_or_fahrenheit_value_minus_59_then_masked_to_5_bits, enum_values: {}, source_evidence: [implementation, tests, working_control_history], confidence: Confirmed, implementation_status: encoded}
+      - {byte: 7, bit_range: "7:0", name: requested_operating_mode, units: enum, scaling: identity, enum_values: {"0x00": auto, "0x01": cool, "0x02": dry, "0x03": fan, "0x04": heat}, source_evidence: [implementation, tests, working_control_history], confidence: Strong evidence, implementation_status: encoded}
+      - {byte: 8, bit_range: "7:4", name: power_control_prefix, units: enum, scaling: identity, enum_values: {"0xC": off, "0xF": on}, source_evidence: [implementation, tests, working_control_history], confidence: Strong evidence, implementation_status: encoded}
+      - {byte: 8, bit_range: "3:0", name: controller_scope, units: enum, scaling: identity, enum_values: {"0x4": normal, "0x6": individual_hypothesis}, source_evidence: [implementation_comment, tests], confidence: Hypothesis, implementation_status: normal_encoded_individual_disabled}
+      - {byte: 9, bit_range: "7:0", name: constant_0x21, units: null, scaling: identity, enum_values: {"0x21": current_encoder_value}, source_evidence: [implementation, tests], confidence: Strong evidence, implementation_status: encoded_constant_semantics_unknown}
+      - {byte: 10, bit_range: "7:0", name: constant_zero_byte_10, units: null, scaling: identity, enum_values: {"0x00": current_encoder_value}, source_evidence: [implementation, tests], confidence: Strong evidence, implementation_status: encoded_constant_semantics_unknown}
+      - {byte: 11, bit_range: "7:0", name: constant_zero_byte_11, units: null, scaling: identity, enum_values: {"0x00": current_encoder_value}, source_evidence: [implementation, tests], confidence: Strong evidence, implementation_status: encoded_constant_semantics_unknown}
+    missing_information: [raw_bus_capture_of_transmission, byte_5_external_reference_semantics, controller_scope_meaning, bytes_9_to_11_semantics]
+
+  "0xC0":
+    name: outdoor_status
+    direction: outdoor_to_indoor
+    sender: outdoor
+    receiver: indoor
+    command_confidence: Strong evidence
+    implementation_status: decoded_outdoor_temperature_consumed
+    captures: [baseline, target_from_esphome, target_from_ir, fan_auto_experiment, mode_and_fan_experiment]
+    fields:
+      - {byte: 4, bit_range: "7:0", name: outdoor_unit_operation_mode, units: enum_unknown, scaling: identity, enum_values: {}, source_evidence: [implementation, history], confidence: Hypothesis, implementation_status: decoded_not_consumed}
+      - {byte: 5, bit_range: "7:0", name: unknown_byte_5, units: null, scaling: identity, enum_values: {}, source_evidence: [captures], confidence: Unknown, implementation_status: ignored}
+      - {byte: 6, bit_range: "7", name: four_way_valve, units: boolean, scaling: zero_false_nonzero_true, enum_values: {}, source_evidence: [implementation, history], confidence: Hypothesis, implementation_status: decoded_not_consumed}
+      - {byte: 6, bit_range: "6", name: unknown_byte_6_bit_6, units: null, scaling: identity, enum_values: {}, source_evidence: [captures], confidence: Unknown, implementation_status: ignored}
+      - {byte: 6, bit_range: "5", name: hot_gas_bypass, units: boolean, scaling: zero_false_nonzero_true, enum_values: {}, source_evidence: [implementation, history], confidence: Hypothesis, implementation_status: decoded_not_consumed}
+      - {byte: 6, bit_range: "4:3", name: unknown_byte_6_bits_4_3, units: null, scaling: identity, enum_values: {}, source_evidence: [captures], confidence: Unknown, implementation_status: ignored}
+      - {byte: 6, bit_range: "2", name: compressor, units: boolean, scaling: zero_false_nonzero_true, enum_values: {}, source_evidence: [implementation, history], confidence: Hypothesis, implementation_status: decoded_not_consumed}
+      - {byte: 6, bit_range: "1:0", name: unknown_byte_6_bits_1_0, units: null, scaling: identity, enum_values: {}, source_evidence: [captures], confidence: Unknown, implementation_status: ignored}
+      - {byte: 7, bit_range: "7:2", name: unknown_byte_7_bits_7_2, units: null, scaling: identity, enum_values: {}, source_evidence: [captures], confidence: Unknown, implementation_status: ignored}
+      - {byte: 7, bit_range: "1:0", name: outdoor_ac_fan, units: enum_unknown, scaling: identity, enum_values: {}, source_evidence: [implementation, history], confidence: Hypothesis, implementation_status: decoded_lossily_as_bool_not_consumed}
+      - {byte: 8, bit_range: "7:0", name: outdoor_temperature, units: received_temperature, scaling: received_temperature, enum_values: {}, source_evidence: [implementation, tests, captures], confidence: Strong evidence, implementation_status: decoded_and_published}
+      - {byte: 9, bit_range: "7:0", name: unknown_byte_9, units: null, scaling: identity, enum_values: {}, source_evidence: [captures], confidence: Unknown, implementation_status: ignored}
+      - {byte: 10, bit_range: "7:0", name: discharge_temperature, units: received_temperature, scaling: received_temperature, enum_values: {}, source_evidence: [implementation, history], confidence: Hypothesis, implementation_status: decoded_not_consumed}
+      - {byte: 11, bit_range: "7:0", name: condenser_mid_temperature, units: received_temperature, scaling: received_temperature, enum_values: {}, source_evidence: [implementation, history], confidence: Hypothesis, implementation_status: decoded_not_consumed}
+    missing_information: [operation_mode_enum, controlled_status_bit_validation, fan_value_type, temperature_sensor_validation]
+
+  "0xC1":
+    name: outdoor_sump_status
+    direction: outdoor_to_indoor
+    sender: outdoor
+    receiver: indoor
+    command_confidence: Strong evidence
+    implementation_status: decoded_not_consumed
+    captures: [baseline, target_from_esphome, target_from_ir, fan_auto_experiment, mode_and_fan_experiment]
+    fields:
+      - {byte: "4-7", bit_range: "7:0", name: unknown_bytes_4_to_7, units: null, scaling: identity, enum_values: {}, source_evidence: [captures], confidence: Unknown, implementation_status: ignored}
+      - {byte: 8, bit_range: "7:0", name: sump_temperature, units: received_temperature, scaling: received_temperature, enum_values: {}, source_evidence: [implementation, tests, history], confidence: Hypothesis, implementation_status: decoded_not_consumed}
+      - {byte: "9-11", bit_range: "7:0", name: unknown_bytes_9_to_11, units: null, scaling: identity, enum_values: {}, source_evidence: [captures], confidence: Unknown, implementation_status: ignored}
+    missing_information: [controlled_temperature_validation, sentinel_values, all_other_payload_bytes]
+
+  "0xC6":
+    name: controller_transmit_opportunity
+    direction: outdoor_to_controller
+    sender: outdoor_0xC8
+    receiver: controller_0xD0
+    command_confidence: Strong evidence
+    implementation_status: decoded_and_consumed
+    captures: [baseline, target_from_esphome, target_from_ir, fan_auto_experiment, mode_and_fan_experiment]
+    fields:
+      - {byte: 4, bit_range: "7:0", name: control_status, units: boolean_in_current_code, scaling: zero_false_nonzero_true, enum_values: {"0x00": false, "0x01": observed_true}, source_evidence: [implementation, tests, captures], confidence: Strong evidence, implementation_status: decoded_registration_and_tx_trigger}
+      - {byte: "5-11", bit_range: "7:0", name: unknown_bytes_5_to_11, units: null, scaling: identity, enum_values: {}, source_evidence: [captures], confidence: Unknown, implementation_status: ignored}
+    missing_information: [values_other_than_zero_and_one, payload_semantics]
+
+  "0x8D":
+    name: electrical_telemetry
+    direction: outdoor_to_indoor_or_unknown_0xF0
+    sender: outdoor
+    receiver: indoor_or_0xF0
+    command_confidence: Strong evidence
+    implementation_status: decoded_and_consumed
+    captures: [baseline, target_from_esphome, target_from_ir, fan_auto_experiment, mode_and_fan_experiment]
+    fields:
+      - {byte: "4-7", bit_range: "7:0", name: unknown_bytes_4_to_7, units: null, scaling: identity, enum_values: {}, source_evidence: [captures], confidence: Unknown, implementation_status: ignored}
+      - {byte: 8, bit_range: "7:0", name: inverter_current, units: ampere_before_entity_filter, scaling: raw_divide_10, enum_values: {}, source_evidence: [implementation, tests, history], confidence: Hypothesis, implementation_status: decoded_and_published_with_additional_0.1_entity_filter}
+      - {byte: 9, bit_range: "7:0", name: unknown_byte_9, units: null, scaling: identity, enum_values: {}, source_evidence: [captures], confidence: Unknown, implementation_status: ignored}
+      - {byte: 10, bit_range: "7:0", name: inverter_voltage, units: volt, scaling: raw_multiply_2, enum_values: {}, source_evidence: [implementation, tests, history], confidence: Hypothesis, implementation_status: decoded_and_published}
+      - {byte: 11, bit_range: "7:0", name: unknown_byte_11, units: null, scaling: identity, enum_values: {}, source_evidence: [captures], confidence: Unknown, implementation_status: ignored}
+      - {byte: derived, bit_range: null, name: inverter_power, units: watt, scaling: decoded_current_multiply_0.1_multiply_decoded_voltage, enum_values: {}, source_evidence: [implementation, tests, history], confidence: Hypothesis, implementation_status: calculated_and_published}
+      - {byte: not_on_wire, bit_range: null, name: cumulative_energy, units: watt_hour, scaling: trapezoidal_integration_of_calculated_power, enum_values: {}, source_evidence: [implementation, tests], confidence: Confirmed, implementation_status: locally_calculated_not_protocol_field}
+    missing_information: [measured_current_validation, measured_voltage_validation, receiver_0xF0_role, unknown_payload_bytes]
+
+  "0xF0":
+    name: outdoor_protection_and_inverter_status
+    direction: outdoor_to_indoor
+    sender: outdoor
+    receiver: indoor
+    command_confidence: Strong evidence
+    implementation_status: decoded_error_consumed
+    captures: [target_from_esphome, target_from_ir, fan_auto_experiment, mode_and_fan_experiment]
+    fields:
+      - {byte: 4, bit_range: "7", name: freeze_protection, units: boolean, scaling: zero_false_nonzero_true, enum_values: {}, source_evidence: [implementation, history], confidence: Hypothesis, implementation_status: decoded_not_consumed}
+      - {byte: 4, bit_range: "6", name: heating_overload, units: boolean, scaling: zero_false_nonzero_true, enum_values: {}, source_evidence: [implementation, history], confidence: Hypothesis, implementation_status: decoded_not_consumed}
+      - {byte: 4, bit_range: "5", name: defrost_control, units: boolean, scaling: zero_false_nonzero_true, enum_values: {}, source_evidence: [implementation, history], confidence: Hypothesis, implementation_status: decoded_not_consumed}
+      - {byte: 4, bit_range: "4", name: discharge_protection, units: boolean, scaling: zero_false_nonzero_true, enum_values: {}, source_evidence: [implementation, history], confidence: Hypothesis, implementation_status: decoded_not_consumed}
+      - {byte: 4, bit_range: "3", name: current_control, units: boolean, scaling: zero_false_nonzero_true, enum_values: {}, source_evidence: [implementation, history], confidence: Hypothesis, implementation_status: decoded_not_consumed}
+      - {byte: 4, bit_range: "2:0", name: unknown_byte_4_bits_2_0, units: null, scaling: identity, enum_values: {}, source_evidence: [captures], confidence: Unknown, implementation_status: ignored}
+      - {byte: 5, bit_range: "7:0", name: inverter_order_frequency, units: hertz, scaling: identity, enum_values: {}, source_evidence: [implementation, history], confidence: Hypothesis, implementation_status: decoded_not_consumed}
+      - {byte: 6, bit_range: "7:0", name: inverter_target_frequency, units: hertz, scaling: identity, enum_values: {}, source_evidence: [implementation, history], confidence: Hypothesis, implementation_status: decoded_not_consumed}
+      - {byte: 7, bit_range: "7:0", name: inverter_current_frequency, units: hertz, scaling: identity, enum_values: {}, source_evidence: [implementation, history], confidence: Hypothesis, implementation_status: decoded_not_consumed}
+      - {byte: 8, bit_range: "7:2", name: unknown_byte_8_bits_7_2, units: null, scaling: identity, enum_values: {}, source_evidence: [captures], confidence: Unknown, implementation_status: ignored}
+      - {byte: 8, bit_range: "1:0", name: outdoor_bldc_fan, units: enum_unknown, scaling: identity, enum_values: {}, source_evidence: [implementation, history], confidence: Hypothesis, implementation_status: decoded_lossily_as_bool_not_consumed}
+      - {byte: 9, bit_range: "7:0", name: unknown_byte_9, units: null, scaling: identity, enum_values: {}, source_evidence: [captures], confidence: Unknown, implementation_status: ignored}
+      - {byte: 10, bit_range: "7:0", name: outdoor_error_code, units: error_code, scaling: identity, enum_values: {}, source_evidence: [implementation, tests, history], confidence: Strong evidence, implementation_status: decoded_and_published}
+      - {byte: 11, bit_range: "7:0", name: unknown_byte_11, units: null, scaling: identity, enum_values: {}, source_evidence: [captures], confidence: Unknown, implementation_status: ignored}
+    missing_information: [controlled_flag_validation, frequency_validation, fan_value_type, error_code_registry]
+
+  "0xF1":
+    name: electronic_expansion_valve_status
+    direction: outdoor_to_indoor
+    sender: outdoor
+    receiver: indoor
+    command_confidence: Strong evidence
+    implementation_status: decoded_not_consumed
+    captures: [target_from_esphome, target_from_ir, fan_auto_experiment, mode_and_fan_experiment]
+    fields:
+      - {byte: "4-5", bit_range: "15:0", name: eev_a, units: unknown, scaling: big_endian_uint16, enum_values: {}, source_evidence: [implementation, tests, history], confidence: Hypothesis, implementation_status: decoded_not_consumed}
+      - {byte: "6-7", bit_range: "15:0", name: eev_b, units: unknown, scaling: big_endian_uint16, enum_values: {}, source_evidence: [implementation, tests, history], confidence: Hypothesis, implementation_status: decoded_not_consumed}
+      - {byte: "8-9", bit_range: "15:0", name: eev_c, units: unknown, scaling: big_endian_uint16, enum_values: {}, source_evidence: [implementation, tests, history], confidence: Hypothesis, implementation_status: decoded_not_consumed}
+      - {byte: "10-11", bit_range: "15:0", name: eev_d, units: unknown, scaling: big_endian_uint16, enum_values: {}, source_evidence: [implementation, tests, history], confidence: Hypothesis, implementation_status: decoded_not_consumed}
+    missing_information: [valve_mapping, units, scaling_validation, sentinel_values]
+
+  "0xF3":
+    name: inverter_capacity_electrical_status
+    direction: outdoor_to_indoor
+    sender: outdoor
+    receiver: indoor
+    command_confidence: Strong evidence
+    implementation_status: decoded_not_consumed
+    captures: [target_from_esphome, target_from_ir, fan_auto_experiment, mode_and_fan_experiment]
+    fields:
+      - {byte: 4, bit_range: "7:0", name: inverter_max_frequency, units: hertz, scaling: identity, enum_values: {}, source_evidence: [implementation, tests, history], confidence: Hypothesis, implementation_status: decoded_not_consumed}
+      - {byte: 5, bit_range: "7:0", name: total_capacity_requirement, units: kilowatt, scaling: raw_divide_10, enum_values: {}, source_evidence: [implementation, tests, history], confidence: Hypothesis, implementation_status: decoded_not_consumed}
+      - {byte: "6-7", bit_range: "7:0", name: unknown_bytes_6_to_7, units: null, scaling: identity, enum_values: {}, source_evidence: [captures], confidence: Unknown, implementation_status: ignored}
+      - {byte: 8, bit_range: "7:0", name: inverter_current, units: ampere_before_additional_power_factor, scaling: raw_divide_10, enum_values: {}, source_evidence: [implementation, tests, history], confidence: Hypothesis, implementation_status: decoded_not_consumed}
+      - {byte: 9, bit_range: "7:0", name: inverter_voltage, units: volt, scaling: raw_multiply_2, enum_values: {}, source_evidence: [implementation, tests, history], confidence: Hypothesis, implementation_status: decoded_not_consumed}
+      - {byte: "10-11", bit_range: "7:0", name: unknown_bytes_10_to_11, units: null, scaling: identity, enum_values: {}, source_evidence: [captures], confidence: Unknown, implementation_status: ignored}
+      - {byte: derived, bit_range: null, name: inverter_power, units: watt, scaling: decoded_current_multiply_0.1_multiply_decoded_voltage, enum_values: {}, source_evidence: [implementation, history], confidence: Hypothesis, implementation_status: calculated_not_consumed}
+    missing_information: [all_semantic_and_scaling_validation, relationship_to_0x8D, unknown_payload_bytes]
+
+  "0xD1":
+    name: registration_traffic
+    direction: bidirectional_controller_outdoor_and_outdoor_broadcast
+    sender: controller_or_outdoor
+    receiver: outdoor_or_broadcast
+    command_confidence: Strong evidence
+    implementation_status: encoded_controller_registration_and_raw_broadcast_keepalive
+    captures: [baseline, target_from_esphome, target_from_ir, fan_auto_experiment, mode_and_fan_experiment]
+    variants:
+      controller_registration:
+        source: "0xD0"
+        destination: "0xC8"
+        fields:
+          - {byte: 4, bit_range: "7:0", name: device_type, units: enum, scaling: identity, enum_values: {"0xD2": repository_controller}, source_evidence: [implementation, history], confidence: Strong evidence, implementation_status: encoded}
+          - {byte: "5-11", bit_range: "7:0", name: constant_zero_bytes_5_to_11, units: null, scaling: identity, enum_values: {"0x00": current_encoder_value}, source_evidence: [implementation], confidence: Strong evidence, implementation_status: encoded_constant_semantics_unknown}
+      outdoor_broadcast:
+        source: "0xC8"
+        destination: "0xAD"
+        fields:
+          - {byte: 4, bit_range: "7:0", name: registration_broadcast_value, units: unknown, scaling: identity, enum_values: {"0xFE": observed_value}, source_evidence: [captures, implementation_keepalive_handler], confidence: Unknown, implementation_status: raw_odd_value_triggers_optional_keepalive}
+          - {byte: "5-11", bit_range: "7:0", name: unknown_bytes_5_to_11, units: null, scaling: identity, enum_values: {}, source_evidence: [captures], confidence: Unknown, implementation_status: raw}
+    missing_information: [command_registry, device_type_registry, odd_value_condition, broadcast_payload_semantics]
+
+  "0xF8":
+    name: unknown_f8
+    direction: outdoor_to_indoor
+    sender: outdoor
+    receiver: indoor
+    command_confidence: Confirmed
+    implementation_status: explicitly_raw
+    captures: [target_from_esphome, target_from_ir, fan_auto_experiment, mode_and_fan_experiment]
+    fields:
+      - {byte: "4-11", bit_range: "7:0", name: unknown_payload, units: null, scaling: identity, enum_values: {}, source_evidence: [captures, implementation], confidence: Unknown, implementation_status: raw}
+    missing_information: [all_payload_semantics]
+
+observed_raw_commands:
+  - {command: "0x1C", direction: indoor_to_outdoor, sender: indoor, receiver: outdoor, captures: [target_from_esphome, target_from_ir, fan_auto_experiment, mode_and_fan_experiment]}
+  - {command: "0x21", direction: indoor_to_outdoor, sender: indoor, receiver: outdoor, captures: [baseline, target_from_esphome, target_from_ir, fan_auto_experiment, mode_and_fan_experiment]}
+  - {command: "0x23", direction: indoor_to_outdoor, sender: indoor, receiver: outdoor, captures: [baseline, target_from_esphome, target_from_ir, fan_auto_experiment, mode_and_fan_experiment]}
+  - {command: "0x24", direction: indoor_to_outdoor, sender: indoor, receiver: outdoor, captures: [target_from_esphome, target_from_ir, fan_auto_experiment, mode_and_fan_experiment]}
+  - {command: "0x25", direction: indoor_to_outdoor, sender: indoor, receiver: outdoor, captures: [target_from_esphome, target_from_ir, fan_auto_experiment, mode_and_fan_experiment]}
+  - {command: "0x28", direction: indoor_to_outdoor, sender: indoor, receiver: outdoor, captures: [target_from_esphome, target_from_ir, fan_auto_experiment, mode_and_fan_experiment]}
+  - {command: "0x2D", direction: indoor_to_outdoor, sender: indoor, receiver: outdoor, captures: [target_from_esphome, target_from_ir, fan_auto_experiment, mode_and_fan_experiment]}
+  - {command: "0x2F", direction: indoor_to_outdoor, sender: indoor, receiver: outdoor, captures: [baseline, target_from_esphome, target_from_ir, fan_auto_experiment, mode_and_fan_experiment]}
+  - {command: "0x40", direction: indoor_to_outdoor, sender: indoor, receiver: outdoor, captures: [target_from_esphome, target_from_ir, fan_auto_experiment, mode_and_fan_experiment]}
+  - {command: "0x80", direction: outdoor_to_indoor, sender: outdoor, receiver: indoor, captures: [baseline, target_from_esphome, target_from_ir, fan_auto_experiment, mode_and_fan_experiment]}
+  - {command: "0x82", direction: outdoor_to_indoor, sender: outdoor, receiver: indoor, captures: [baseline, target_from_esphome, target_from_ir, fan_auto_experiment, mode_and_fan_experiment]}
+  - {command: "0x88", direction: outdoor_to_indoor, sender: outdoor, receiver: indoor, captures: [target_from_esphome, target_from_ir, fan_auto_experiment, mode_and_fan_experiment]}
+  - {command: "0x8F", direction: outdoor_to_indoor, sender: outdoor, receiver: indoor, captures: [target_from_esphome, target_from_ir, fan_auto_experiment, mode_and_fan_experiment]}
+  - {command: "0xA9", direction: outdoor_to_indoor, sender: outdoor, receiver: indoor, captures: [target_from_esphome, target_from_ir, fan_auto_experiment, mode_and_fan_experiment]}
+  - {command: "0xC2", direction: outdoor_to_indoor, sender: outdoor, receiver: indoor, captures: [baseline, target_from_esphome, target_from_ir, fan_auto_experiment, mode_and_fan_experiment]}
+  - {command: "0xC3", direction: outdoor_to_indoor, sender: outdoor, receiver: indoor, captures: [baseline, target_from_esphome, target_from_ir, fan_auto_experiment, mode_and_fan_experiment]}
+  - {command: "0xC5", direction: outdoor_to_indoor, sender: outdoor, receiver: indoor, captures: [target_from_esphome, target_from_ir, fan_auto_experiment, mode_and_fan_experiment]}
+  - {command: "0xC9", direction: outdoor_to_indoor, sender: outdoor, receiver: indoor, captures: [target_from_esphome, target_from_ir, fan_auto_experiment, mode_and_fan_experiment]}
+  - {command: "0xEF", direction: bidirectional_indoor_outdoor, sender: indoor_or_outdoor, receiver: outdoor_or_indoor, captures: [target_from_esphome, target_from_ir, fan_auto_experiment, mode_and_fan_experiment]}
+  - {command: "0xF4", direction: outdoor_to_indoor, sender: outdoor, receiver: indoor, captures: [target_from_esphome, target_from_ir, fan_auto_experiment, mode_and_fan_experiment]}
+  - {command: "0xF5", direction: outdoor_to_indoor, sender: outdoor, receiver: indoor, captures: [target_from_esphome, target_from_ir, fan_auto_experiment, mode_and_fan_experiment]}
+observed_raw_command_fields:
+  - {byte: "4-11", bit_range: "7:0", name: unknown_payload, units: null, scaling: identity, enum_values: {}, source_evidence: [captures, implementation_raw_fallback], confidence: Unknown, implementation_status: raw}
+
+observed_raw_command_common:
+  command_confidence: Confirmed
+  implementation_status: raw_fallback
+  missing_information: [all_payload_semantics]
