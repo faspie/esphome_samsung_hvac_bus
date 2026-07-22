@@ -33,6 +33,7 @@ every placeholder. Use `not available` rather than leaving a field blank.
 | `02-wh00-indoor-sensor.txt` | `<timestamps>` | `<timestamps>` | | | | | | | | `SW5 OFF; SW6 OFF` | |
 | `03-wh00-controller-sensor.txt` | `<timestamps>` | `<timestamps>` | | | | | | | | `SW5 ON; SW6 OFF` | |
 | `04-wh00-average.txt` | `<timestamps>` | `<timestamps>` | | | | | | | | `SW6 ON; record SW5` | |
+| `05-wh00-indoor-sensor-repeat.txt` | `<timestamps>` | `<timestamps>` | | | | | | | | `SW5 OFF; SW6 OFF` | `<B2 reversibility check>` |
 
 ## Files and integrity
 
