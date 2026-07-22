@@ -14,6 +14,45 @@ bool debug_log_undefined_messages = false;
 // NEW:
 bool debug_log_messages_on_change = false;
 
+static bool is_complete_non_nasa_frame(const std::vector<uint8_t> &data) {
+  return data.size() == 14 && data[0] == 0x32 && data[13] == 0x34;
+}
+
+static bool non_nasa_checksum_valid(const std::vector<uint8_t> &frame) {
+  uint8_t checksum = frame[1];
+  for (size_t index = 2; index < 12; index++)
+    checksum ^= frame[index];
+  return checksum == frame[12];
+}
+
+std::string format_non_nasa_raw_record(const char *direction, uint32_t timestamp_ms,
+                                       const std::vector<uint8_t> &frame) {
+  if (!is_complete_non_nasa_frame(frame))
+    return "";
+
+  std::string record = "NONNASA_RAW ts_ms=" + std::to_string(timestamp_ms);
+  record += " dir=" + std::string(direction);
+  record += " src=" + long_to_hex(frame[1]);
+  record += " dst=" + long_to_hex(frame[2]);
+  record += " cmd=" + long_to_hex(frame[3]);
+  record += non_nasa_checksum_valid(frame) ? " checksum=OK" : " checksum=BAD";
+  record += " frame=" + bytes_to_hex(frame);
+  return record;
+}
+
+bool log_non_nasa_raw(const char *direction, uint32_t timestamp_ms,
+                      const std::vector<uint8_t> &data) {
+  if (!debug_log_raw_bytes)
+    return false;
+
+  const std::string record = format_non_nasa_raw_record(direction, timestamp_ms, data);
+  if (record.empty())
+    return false;
+
+  LOGI("%s", record.c_str());
+  return true;
+}
+
 struct DedupEntry {
   double last = 0.0;
   uint32_t last_ms = 0;

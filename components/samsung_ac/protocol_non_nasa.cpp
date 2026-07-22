@@ -371,6 +371,12 @@ namespace esphome
             uint8_t crc_expected = build_checksum(data); // uses bytes [1..11]
             uint8_t crc_actual = data[12];
 
+            // Preserve the complete wire frame before command-specific decoding.
+            // This is diagnostic only and does not affect checksum/parser semantics.
+            if (debug_log_raw_bytes)
+                log_non_nasa_raw("RX", millis(),
+                                 std::vector<uint8_t>(data.begin(), data.begin() + 14));
+
             if (crc_actual != crc_expected)
             {
                 if (debug_log_undefined_messages)

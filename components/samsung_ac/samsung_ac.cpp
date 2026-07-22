@@ -98,6 +98,7 @@ namespace esphome
 
       if (id == 0)
       {
+        log_non_nasa_raw("TX", now, data);
         LOG_RAW_SEND(now-last_transmission_, data);
         last_transmission_ = now;
         this->before_write();

@@ -5,6 +5,7 @@
 #include "util.h"
 #include <string>
 #include <cstdint>
+#include <vector>
 
 #define LOGV(...) ESP_LOGV(TAG, __VA_ARGS__)
 #define LOGD(...) ESP_LOGD(TAG, __VA_ARGS__)
@@ -28,6 +29,13 @@ namespace esphome
         extern bool debug_log_messages;
         extern bool debug_log_undefined_messages;
         extern bool debug_log_raw_bytes;
+
+        // Emit a deterministic, complete NonNASA wire-frame record when raw
+        // diagnostics are enabled. Returns false for non-NonNASA-shaped data.
+        bool log_non_nasa_raw(const char *direction, uint32_t timestamp_ms,
+                              const std::vector<uint8_t> &data);
+        std::string format_non_nasa_raw_record(const char *direction, uint32_t timestamp_ms,
+                                               const std::vector<uint8_t> &frame);
 
         // NEW:
         extern bool debug_log_messages_on_change;

@@ -1,5 +1,6 @@
 #include "test_stuff.h"
 #include "../components/samsung_ac/protocol_non_nasa.h"
+#include "../components/samsung_ac/log.h"
 #include <array>
 #include <functional>
 #include <cmath>
@@ -101,6 +102,28 @@ void test_non_nasa_swing_rapid_changes();
 void test_non_nasa_swing_edge_cases();
 void test_wind_direction_zero_conversion();
 void test_keepalive_rate_limiting();
+
+void test_non_nasa_raw_record_format()
+{
+    auto cmd20 = hex_to_bytes("3200c8204b504e000110004ee234");
+    auto record = format_non_nasa_raw_record("RX", 12345, cmd20);
+    assert(record == "NONNASA_RAW ts_ms=12345 dir=RX src=00 dst=c8 cmd=20 checksum=OK "
+                     "frame=3200c8204b504e000110004ee234");
+
+    auto unknown = cmd20;
+    unknown[3] = 0xab;
+    unknown[12] = unknown[1];
+    for (size_t index = 2; index < 12; index++)
+        unknown[12] ^= unknown[index];
+    record = format_non_nasa_raw_record("TX", 54321, unknown);
+    assert(record.find("dir=TX src=00 dst=c8 cmd=ab checksum=OK") != std::string::npos);
+    assert(record.substr(record.find("frame=") + 6) == bytes_to_hex(unknown));
+
+    unknown[12] ^= 0xff;
+    record = format_non_nasa_raw_record("RX", 54322, unknown);
+    assert(record.find("checksum=BAD") != std::string::npos);
+    assert(record.substr(record.find("frame=") + 6) == bytes_to_hex(unknown));
+}
 
 void test_decoding()
 {
@@ -2093,6 +2116,7 @@ void test_keepalive_rate_limiting()
 
 int main(int argc, char *argv[])
 {
+    test_non_nasa_raw_record_format();
     // test_read_file();
     test_decoding();
     test_encoding();
