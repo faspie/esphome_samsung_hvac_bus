@@ -1,5 +1,31 @@
 # External room-temperature investigation
 
+## Official Samsung communication architecture
+
+The repository manuals now provide a primary-source architectural baseline. See the
+full comparative analysis in [Samsung bus architecture](samsung-bus-architecture.md).
+
+- **Documented:** WH00 connects on COM2/F3-F4. Samsung separately labels indoor-
+  outdoor F1/F2 as COM1. H03 is an official central client on F1/F2, not COM2.
+- **Documented:** WH00 SW5 selects the indoor or controller sensor “for the indoor
+  unit control”; SW6 selects their average. An indoor unit that lacks support ignores
+  both options and uses its own sensor.
+- **Strong inference:** the WH00 temperature crosses COM2 or otherwise influences an
+  indoor-unit-owned effective control value. It is not merely a private display value.
+- **Unknown:** the manuals never say whether F1/F2 exposes physical ROOM-TH, raw
+  controller temperature, or the selected/averaged effective temperature. Cmd20
+  provenance therefore remains experimental.
+- **Documented:** H03 automatically searches for devices, supports up to 16 indoor
+  units, and requires the indoor central-control option. It does not document the
+  discovery, polling, broadcast, or registration frames.
+
+The revised model is `WH00 sensor/correction -> COM2 -> indoor-supported selection
+or averaging -> indoor control`, with Cmd20 independently capable of exposing either
+physical or effective temperature. The smallest decisive experiment is a receive-only
+F1/F2 capture with indoor and WH00 sensors deliberately separated, changing only SW5
+and then SW6. This makes the WH00 experiment **more useful**: it tests a Samsung-
+documented control input rather than an assumed feature.
+
 ## Scope and decision
 
 Test system: Samsung AR09MXPDAWKNEU indoor unit, AR09MXPDAWKXEU outdoor
