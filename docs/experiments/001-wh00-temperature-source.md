@@ -29,8 +29,48 @@ the actual SW5 position during the SW6 test; do not invent a precedence rule.
   thermistor or plastic beyond their specified ambient range; do not use condensation-
   producing methods. Stop if the unit reports an error or behaves unexpectedly.
 - Configure ESPHome timestamps and preserve the original F1/F2 log. Prefer
-  `debug_log_messages: true`, `debug_log_undefined_messages: true`, and raw logging
-  if the installed component/version supports raw bytes for decoded packets.
+  `debug_log_messages: true`, `debug_log_undefined_messages: true`, and
+  `debug_log_messages_raw: true` from a component revision that emits
+  `NONNASA_RAW` records.
+
+## Mandatory raw-capture preflight (before state B)
+
+Do not connect the WH00 until a dry run on the existing AC passes. Build and install
+this component revision with the following existing option (no new YAML key is used):
+
+```yaml
+samsung_ac:
+  debug_log_messages_raw: true
+```
+
+Keep the current HVAC configuration otherwise unchanged. Start a timestamped ESPHome
+log capture, let normal traffic run, and operate one ordinary Home Assistant control
+once so an actual TX frame is present. Continue until an unknown command appears.
+From the repository root, use the same YAML file and device target as the current
+installation (replace the angle-bracket values only):
+
+```sh
+esphome run <existing-config.yaml>
+mkdir -p captures/non_nasa/ar09mxpdawk/<YYYY-MM-DD>
+esphome logs <existing-config.yaml> --device <device-name-or-IP> \
+  | tee captures/non_nasa/ar09mxpdawk/<YYYY-MM-DD>/00-preflight.txt
+```
+
+Stop logging with Ctrl-C only after normal RX traffic, one ordinary control action,
+and at least one unknown command have been observed. Then run:
+
+```sh
+python3 tools/non_nasa_capture.py validate captures/non_nasa/ar09mxpdawk/<YYYY-MM-DD>/00-preflight.txt
+python3 tools/non_nasa_capture.py --csv summary captures/non_nasa/ar09mxpdawk/<YYYY-MM-DD>/00-preflight.txt \
+  > captures/non_nasa/ar09mxpdawk/<YYYY-MM-DD>/00-preflight-summary.csv
+```
+
+Acceptance is objective: the validator must exit 0 and report PASS for complete
+Cmd20, another complete known command, a complete unknown command, checksum
+bytes/validity, timestamps, RX, and TX. In addition, inspect the summary to confirm
+every `frame` is 14 bytes (`b0`–`b13`) and retain the original log. Any FAIL, malformed
+line, absent direction, or truncated frame is **NO-GO**. Fix capture first; state B
+must not begin and the WH00 must remain disconnected.
 
 ## Controlled setup
 
@@ -65,6 +105,10 @@ Use `captures/non_nasa/ar09mxpdawk/<YYYY-MM-DD>/` for this system:
 If connecting the WH00 itself changes more than one condition, treat A→B as a setup
 comparison, not evidence about sensor selection. The decisive comparisons are B→C,
 C→D and D→B2.
+
+State A is not complete until the separate `00-preflight.txt` above passes. The
+preflight is a tooling/evidence check, not an experimental state and must occur before
+the WH00 is installed or state B begins.
 
 For every state complete the metadata table with independent indoor temperature,
 WH00/controller temperature if available, Home Assistant room temperature, target,

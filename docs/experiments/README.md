@@ -84,6 +84,18 @@ python3 tools/non_nasa_capture.py compare \
   captures/non_nasa/ar09mxpdawk/2026-07-16/02-ha-target-20c.txt
 ```
 
-Raw payload positions are zero-based within the logged `raw:` payload, not complete
-wire-frame offsets. For decoded commands such as Cmd20, the tool compares named
-decoded fields only because current captures omit their raw bytes.
+New `NONNASA_RAW` records use zero-based complete wire-frame byte positions (`b0`
+through `b13`) and retain RX/TX as part of the grouping key. Historical `raw:` payload
+and decoded `RECV` records remain supported; their byte positions refer only to the
+legacy payload.
+
+Before any physical experiment, validate an untouched preflight capture:
+
+```sh
+python3 tools/non_nasa_capture.py validate path/to/preflight.txt
+python3 tools/non_nasa_capture.py --csv summary path/to/preflight.txt > preflight-summary.csv
+```
+
+The validator exits nonzero unless the file contains complete Cmd20, another known
+command, an unknown command, checksum bytes/validity, timestamps, RX, and TX. Do not
+start the first changed physical state when validation fails.

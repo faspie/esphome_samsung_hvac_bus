@@ -28,7 +28,35 @@ samsung_ac:
   Prints the parsed message data in a human-readable format to the logs. This option is crucial for verifying if the data being received or sent matches expectations.
 
 - **`debug_log_messages_raw`:**  
-  Prints the raw binary data in hexadecimal format. This is helpful for debugging communication issues or verifying low-level protocol details.
+  Prints the raw binary data in hexadecimal format. For NonNASA, it also emits one
+  deterministic record for every complete RX frame before command decoding and for
+  every complete TX frame immediately before transmission:
+
+  ```text
+  NONNASA_RAW ts_ms=123456 dir=RX src=00 dst=c8 cmd=20 checksum=OK frame=3200c8204b504e000110004ee234
+  ```
+
+  `ts_ms` is device uptime in milliseconds. The normal ESPHome log prefix supplies
+  wall-clock time when the device clock is synchronized. `frame` contains all 14 wire
+  bytes: start, addresses, command, eight data bytes, checksum, and end marker. Invalid
+  checksum candidates use `checksum=BAD`. This option remains off by default because
+  raw traffic is intentionally verbose.
+
+### NonNASA raw-capture audit
+
+UART bytes accumulate in `Samsung_AC::data_`. `process_data()` finds a frame and
+`NonNasaDataPacket::decode()` checks the 14-byte framing and XOR checksum. Previously,
+the complete bytes remained in `data_` until `Samsung_AC::read_data()` emitted the
+generic `>>` hex line, but known commands were then represented in `RECV` output only
+by decoded fields. Only fallback/unknown commands, Cmd54, and CmdF8 reached `RECV` as
+an eight-byte `raw:` payload; that payload omitted framing, addresses, command,
+checksum, and end byte. The complete information was therefore lost from decoded-only
+capture files.
+
+With raw diagnostics enabled, RX is now recorded after framing/checksum calculation
+but before the command switch. NonNASA TX is recorded from the exact immediate-send
+vector passed to the UART. Neither path changes the vector, parser result, queue,
+timing, or climate behavior.
 
 ## Protocol Variants: NASA and NonNASA
 
@@ -57,4 +85,3 @@ For more information about the NonNASA protocol, refer to [DannyDeGaspari's docu
 - Use debug options and MQTT to track the behavior of new or modified code.
 - Conduct thorough testing in different environments, especially when adding support for new hardware models or protocols.
 - Verify that changes do not introduce compatibility issues with existing protocols or functionalities.
-

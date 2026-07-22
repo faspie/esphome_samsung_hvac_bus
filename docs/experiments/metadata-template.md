@@ -20,6 +20,7 @@ every placeholder. Use `not available` rather than leaving a field blank.
 | ESPHome version | `<version>` |
 | Component Git commit | `<40-character commit>` |
 | YAML / logging flags | `<path or pasted minimal relevant configuration>` |
+| Raw preflight validator result | `<PASS/FAIL, command, tool commit, summary filename>` |
 | Capture method / export command | `<exact procedure>` |
 | Original or transformed | `<original/transformed; describe transformation>` |
 | Timezone / UTC offset | `<IANA zone and offset>` |
