@@ -1,0 +1,35 @@
+direction,src,dst,cmd,count,variants,checksum,observations
+RX,00,c8,1c,22,18,OK,unparsed
+RX,00,c8,20,206,7,OK,"decoded fanspeed=constant(0) mode=constant(22) pipe_in=variable(21°C,22°C) pipe_out=variable(18°C,19°C,20°C,21°C) power=constant(1) room_temp=constant(21°C) target_temp=variable(19°C,20°C) wind_direction=constant(31)"
+RX,00,c8,21,20,18,OK,unparsed
+RX,00,c8,23,20,4,OK,unparsed
+RX,00,c8,24,20,2,OK,unparsed
+RX,00,c8,25,20,2,OK,unparsed
+RX,00,c8,28,22,16,OK,unparsed
+RX,00,c8,2d,22,2,OK,unparsed
+RX,00,c8,2f,20,20,OK,unparsed
+RX,00,c8,40,20,4,OK,unparsed
+RX,00,c8,ef,20,2,OK,unparsed
+RX,c8,00,80,22,10,OK,unparsed
+RX,c8,00,82,22,6,OK,unparsed
+RX,c8,00,88,22,2,OK,unparsed
+RX,c8,00,8d,22,9,OK,"decoded inverter_current[A]=variable(21.500000,21.600000,21.700001) inverter_power[W]=variable(824.600037,859.320007,889.700012,894.040039,902.720032,915.740051,924.420044,928.800049,933.100037) inverter_voltage[V]=variable(380.000000,396.000000,410.000000,412.000000,416.000000,422.000000,426.000000,430.000000,434.000000)"
+RX,c8,00,8f,22,2,OK,unparsed
+RX,c8,00,a9,22,2,OK,unparsed
+RX,c8,00,c0,22,8,OK,"decoded ou_4way_valve=constant(0) ou_ac_fan=constant(0) ou_compressor=variable(0,1) ou_condenser_mid_temp=variable(25°C,26°C,27°C,30°C) ou_discharge_temp=variable(46°C,47°C,48°C) ou_hot_gas_bypass=constant(0) ou_operation_mode=variable(88,89) ou_outdoor_temp=variable(35°C,36°C)"
+RX,c8,00,c1,22,3,OK,decoded ou_sump_temp=constant(127°F)
+RX,c8,00,c2,22,6,OK,unparsed
+RX,c8,00,c3,22,4,OK,unparsed
+RX,c8,00,c5,22,2,OK,unparsed
+RX,c8,00,c9,22,8,OK,unparsed
+RX,c8,00,ef,22,2,OK,unparsed
+RX,c8,00,f0,22,6,OK,"decoded inverter_current_frequency[Hz]=variable(0,30) inverter_order_frequency[Hz]=variable(0,30) inverter_target_frequency[Hz]=variable(0,30) ou_bldc_fan=variable(0,1) ou_current_control=constant(0) ou_defrost_control=constant(0) ou_discharge_protection=constant(0) ou_error_code=constant(00) ou_freeze_protection=constant(0) ou_heating_overload=constant(0)"
+RX,c8,00,f1,22,5,OK,"decoded EEV_B=variable(2,7426,7682) EEV_C=constant(20480) EEV_D=constant(128) Electronic Expansion Valves=variable( EEV_A:137, EEV_A:155, EEV_A:480)"
+RX,c8,00,f3,20,6,OK,"decoded inverter_current[ADC]=variable(0.000000,0.500000,1.300000,1.600000) inverter_max_frequency[Hz]=constant(62) inverter_power[W]=constant(0.000000) inverter_total_capacity_requirement[kW]=constant(0.000000) inverter_voltage[VDC]=constant(0.000000)"
+RX,c8,00,f4,20,10,OK,unparsed
+RX,c8,00,f5,22,22,OK,unparsed
+RX,c8,00,f8,20,8,OK,unparsed
+RX,c8,ad,d1,412,2,OK,unparsed
+RX,c8,d0,c6,412,1,OK,decoded control_status=constant(1)
+RX,c8,f0,8d,404,10,OK,"decoded inverter_current[A]=variable(21.400000,21.500000,21.600000,21.700001) inverter_power[W]=variable(824.600037,859.320007,889.700012,894.040039,902.720032,915.740051,924.420044,928.760071,928.800049,933.100037) inverter_voltage[V]=variable(380.000000,396.000000,410.000000,412.000000,416.000000,422.000000,426.000000,430.000000,434.000000)"
+TX,d0,00,b0,3,2,OK,"frame b0=constant(32) b1=constant(d0) b2=constant(00) b3=constant(b0) b4=constant(1f) b5=constant(15) b6=variable(13,14) b7=constant(00) b8=constant(f4) b9=constant(21) b10=constant(00) b11=constant(00) b12=variable(ab,ac) b13=constant(34)"
