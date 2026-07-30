@@ -21,6 +21,10 @@ namespace esphome
         constexpr uint32_t KEEPALIVE_DELAY_MS = 30;
         constexpr uint32_t KEEPALIVE_MIN_INTERVAL_MS = 5000;
 
+#ifdef EXPERIMENT_EXTERNAL_ROOM_TEMP
+        static bool external_room_temp_experiment_attempted_ = false;
+#endif
+
         // Non-NASA control TX scheduling (turnaround delay)
         static bool pending_control_tx_ = false;
         static uint32_t pending_control_tx_due_ms_ = 0;
@@ -599,7 +603,71 @@ namespace esphome
             data[8] = !power ? (uint8_t)0xC0 : (uint8_t)0xF0;
             data[8] |= (individual ? 6U : 4U);
             data[9] = (uint8_t)0x21;
+
+#ifdef EXPERIMENT_EXTERNAL_ROOM_TEMP
+            bool external_room_temp_experiment_this_packet = false;
+            if (!external_room_temp_experiment_attempted_)
+            {
+                // Consume the one-shot even when validation fails. A bad initial
+                // state must not cause a later, unexpected experimental packet.
+                external_room_temp_experiment_attempted_ = true;
+                external_room_temp_experiment_this_packet = true;
+
+                const float original_celsius = room_temp.to_celsius();
+                Temperature modified_room_temp = room_temp;
+                modified_room_temp.set_from_celsius(original_celsius + 2.0f);
+                const uint8_t modified_encoded = modified_room_temp.encode();
+
+                const bool layout_valid = data.size() == 14 && data[0] == 0x32 &&
+                                          data[1] == 0xD0 && data[3] == 0xB0 &&
+                                          data[13] == 0x34;
+                const bool room_temp_valid = room_temp_from_command20 &&
+                                             original_celsius >= 0.0f &&
+                                             original_celsius <= 48.0f;
+                const bool state_consistent = data[5] == room_temp.encode() &&
+                                              modified_encoded != data[5];
+
+                if (!layout_valid)
+                {
+                    LOGW("B0 external-room-temperature experiment aborted: unexpected B0 layout");
+                    LOGI("B0 external-room-temperature experiment packet: false");
+                }
+                else if (!room_temp_valid)
+                {
+                    LOGW("B0 external-room-temperature experiment aborted: invalid room temperature %.1f C",
+                         original_celsius);
+                    LOGI("B0 external-room-temperature experiment packet: false");
+                }
+                else if (!state_consistent)
+                {
+                    LOGW("B0 external-room-temperature experiment aborted: encoder state inconsistent");
+                    LOGI("B0 external-room-temperature experiment packet: false");
+                }
+                else
+                {
+                    const std::vector<uint8_t> original_payload(data.begin() + 4, data.begin() + 12);
+                    data[5] = modified_encoded;
+                    const std::vector<uint8_t> modified_payload(data.begin() + 4, data.begin() + 12);
+
+                    LOGI("B0 external-room-temperature experiment original payload: %s",
+                         bytes_to_hex(original_payload).c_str());
+                    LOGI("B0 external-room-temperature experiment modified payload: %s",
+                         bytes_to_hex(modified_payload).c_str());
+                    LOGI("B0 external-room-temperature experiment room temperature: %.1f C -> %.1f C",
+                         original_celsius, modified_room_temp.to_celsius());
+                    LOGI("B0 external-room-temperature experiment packet: true");
+                }
+            }
+#endif
+
             data[12] = build_checksum(data);
+
+#ifdef EXPERIMENT_EXTERNAL_ROOM_TEMP
+            if (external_room_temp_experiment_this_packet)
+            {
+                LOGI("B0 external-room-temperature experiment checksum: %02x", data[12]);
+            }
+#endif
 
             return data;
         }
@@ -614,6 +682,9 @@ namespace esphome
             {
                 auto &last_command20_ = it->second;
                 request.room_temp = last_command20_.room_temp;
+#ifdef EXPERIMENT_EXTERNAL_ROOM_TEMP
+                request.room_temp_from_command20 = true;
+#endif
                 request.power = last_command20_.power;
                 request.target_temp = last_command20_.target_temp;
                 request.fanspeed = last_command20_.fanspeed;

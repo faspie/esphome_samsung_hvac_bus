@@ -209,6 +209,9 @@ namespace esphome
 
             Temperature target_temp = { TemperatureUnit::Celsius, 0 };
             Temperature room_temp = { TemperatureUnit::Celsius, 0 };
+#ifdef EXPERIMENT_EXTERNAL_ROOM_TEMP
+            bool room_temp_from_command20 = false;
+#endif
             NonNasaFanspeed fanspeed = NonNasaFanspeed::Auto;
             NonNasaMode mode = NonNasaMode::Heat;
             bool power = false;
