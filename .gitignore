@@ -32,3 +32,6 @@ CMakeLists.txt
 esp.yaml
 secrets.yaml
 dev-esp.yaml
+
+# Local research material; manuals may not be redistributed in the public repository.
+reference/

@@ -2,9 +2,21 @@
 
 ## Method and citation convention
 
-This index covers every PDF found under `reference/samsung/manuals/` on
-2026-07-29: **26 PDFs / 1,474 PDF pages**. The corpus was searched page by page for
-protocol, controller, gateway, addressing, diagnostics, and temperature evidence.
+The original table covers every PDF found under `reference/samsung/manuals/` on
+2026-07-29: **26 PDFs / 1,474 PDF pages**. On 2026-07-30 the live official
+[Samsung HVAC Downloads](https://www.samsunghvac.com/downloads) catalog was audited
+separately. That audit traversed **104 Controls product pages**, found **379 unique
+official files**, downloaded **211 English or multilingual candidate PDFs**, then
+added **35 Software/Service candidates** (with duplicates retained only once on
+disk). The final deduplicated expanded corpus contains **243 PDFs**; full-text search
+produced 124 documents with at least one controller,
+temperature, addressing, discovery, initialization, or bus-topology hit. The local
+expanded corpus is deliberately ignored by Git because Samsung manuals must not be
+redistributed. The evidence summary is in
+[`external-room-temperature-research.md`](external-room-temperature-research.md#evidence-obtained-from-official-samsung-hvac-downloads).
+
+Both corpora were searched page by page for protocol, controller, gateway,
+addressing, diagnostics, and temperature evidence.
 Scores mean: 0 = no useful evidence; 5 = directly changes the protocol or external
 temperature investigation. “PDF p.” is the physical PDF page, which is used
 throughout this research because several files have different printed page numbers.

@@ -380,6 +380,98 @@ information showing that the installed PCB/firmware does not support MIM-A00. Th
 would shift the shortest official experiment to the analog sensor input, subject to
 exact MRW-TA compatibility.
 
+## Evidence obtained from official Samsung HVAC Downloads
+
+### Search coverage and method
+
+The live [Samsung HVAC Downloads](https://www.samsunghvac.com/downloads) repository
+was searched on 2026-07-30 before revising the conclusions above. The search was not
+limited to AR09MXPDAWK. It covered the complete Controls hierarchy (NASA and
+NonNASA individual and central control, wired/simple/touch controllers, DMS,
+BACnet, LonWorks, Modbus, Intesis, MIM modules, communication adapters, external
+temperature sensors and service tools), plus Software, Service Guides and Service
+Bulletins. The live Controls crawl visited 104 product pages, enumerated 379 unique
+official files, and selected 211 English or multilingual PDFs using broad
+controller, bus, gateway, addressing, network, service and temperature terms.
+Software and Service searches added 35 candidates, including both S-NET generations
+and current communication/address service guides. After deduplication the expanded
+local corpus contains 243 PDFs; 124 contain at least one high-value search phrase.
+
+Every candidate PDF was downloaded and converted to searchable text. Search terms
+included all terms in the research requirement plus COM1, COM2, F1/F2, F3/F4,
+tracking, scan, main/sub and average temperature. Product submittals were retained
+because several contain clearer bus-topology diagrams than the corresponding user
+manuals. Non-English duplicates were excluded when an English or multilingual
+edition of the same revision was present. Executables and driver packages were
+cataloged but not run; the S-NET manuals, rather than the software binaries, were
+inspected for behavioral evidence.
+
+### High-relevance evidence
+
+| Document title | Publication / revision | Relevance | Key findings | Confidence |
+|---|---|---|---|---|
+| MWR-WE10 Premium Wired Controller Installation Manual | DB98-32811A-10, 2020-09-29 | NonNASA premium wired controller | Tracking begins automatically at power-up; manual retracking resets the system; the display reports discovered IDU/ERV count. It supports group control, selects indoor-unit versus wired-controller temperature, and separately enables averaging. | High for supported WE10 systems; not a packet map. |
+| MWR-SH00 Simple Wired Controller Installation Manual | DB98-28133A-05, 2020-09-28 | NonNASA simple controller | Defines main/sub controller DIP setting, group control, controller-to-IDU and main-to-sub communication errors, packet error, and a distinct tracking error. | High for controller lifecycle; no temperature-source function found in this simpler model. |
+| MWR-SH10N Simple Touch Controller Installation Manual | DB68-05567A-04, 2020-11-09 | NASA simple touch controller | Automatic tracking at power-up; retracking resets; discovery may take about three minutes; communication loss is declared after more than three minutes. Explicit indoor/controller sensor selection and optional average temperature. | High for NASA controller behavior. |
+| MWR-WG00JN/UN Wired Controller Service Manual | AC-00241E ver. 2.0, 2020-10-14 | Later NASA advanced controller | Independently confirms IDU/controller temperature-source selection and controller service data on later equipment. | High for capability, medium for transport ownership. |
+| MWR-WH00 Standard Wired Controller Installation Manual | DB98-31218A-07, 2020-09-29 | Period NonNASA controller closest to proposed experiment | COM2/F3-F4 controller topology; main/sub roles; IDU versus controller sensor selection and average-temperature option. | High for WH00-supported systems; exact AR09 compatibility remains unproved. |
+| DMS 2.5 Gateway Installation and User Manual | DB68-08225A-02, 2021-04-05 | Central discovery, addressing and protocol generations | Defines tracking as finding devices and making them recognize DMS; tracking is mandatory before control. Per-channel communication mode must match attached devices; NEW and conventional systems cannot share the same channel. Up to 30 minutes is allowed for a large scan. NEW mode assigns virtual On/Off-controller addresses. | High for DMS behavior; no bus-frame fields. |
+| DMS 2 Installation Manual | DB68-03718A, 2013-03-13 | Earlier independent DMS generation | Substantially agrees with DMS 2.5: explicit tracking, per-channel NEW/IM modes, device discovery, virtual controller addressing and prohibition on mixing generations. | High; partly overlapping product lineage. |
+| DMS 2.5 BACnet/LonWorks User Manual | DB68-06098A-12 | BMS gateway object model | Exposes centralized HVAC objects after Samsung-side tracking and distinguishes gateway/network configuration from Samsung-device discovery. | High for architecture, low for NASA packet semantics. |
+| S-NET Pro 2 Basic User Manual | revision not stated; live NASA software download | NASA commissioning tool | Official repository classifies S-NET Pro 2 as the NASA service tool and pairs it with the MIM-C02N/C02UN converter. | High for generation/tool pairing; basic manual contains no NASA frame definition. |
+| S-NET Pro Basic User Manual | revision not stated; live NonNASA software download | NonNASA commissioning tool | Official repository separately classifies legacy S-NET Pro as NonNASA, directly confirming that the two service-tool families must not be conflated. | High for protocol-generation classification; no frame definition. |
+| MIM-C02N / MIM-C02UN Communication Converter Manual | SOL018-00 / DB68 family, 2023-01-30 | Service/commissioning interface | Documents the official RS485 communication converter used with S-NET Pro 2 and its physical connection context. | High for hardware role, low for packet meaning. |
+| MIM-N01 Interface Module Installation Manual | DB68-03722A-07, 2016-04-25 | Old/new communication bridge | Explicitly treats old-to-new and new-to-old communication as a translation problem, reinforcing that NASA and conventional traffic are distinct families rather than interchangeable labels. | High for architectural separation; no translation table. |
+| E101/C101 and E102/C102 Communication Error Service Guides | revision 2025-02-26 | Current physical-bus diagnostics | For RAC/CAC/FJM and DVM families, F1/F2 is polarity-sensitive; Samsung specifies shielded 16/2 cable and a disconnected-bus DC diagnostic range of 0.1-0.9 V. | High for service diagnostics; not sufficient to identify the physical-layer encoding. |
+| E108/C108 Duplicate Device Address Service Guide | revision 2025-03-03 | Addressing and central topology | Requires unique MCU addresses and distinguishes F1/F2 indoor communication, R1/R2 centralized-controller communication, and OF1/OF2 main-to-sub outdoor communication. | High for topology; applies to the listed DVM architecture, not necessarily RAC addressing. |
+| E121/C121 Indoor Room Thermistor Service Guide | revision 2025-02-05 | Sensor identity | Defines the indoor room sensor as the return-air thermistor connected to the indoor PCB, distinct from pipe and discharge sensors. | High. |
+| MRW-TA / MRW-TAU External Temperature Sensor manuals | 31156A-3 (2011-09-30) and DB68-12294A-00 (2023-02-01) | Analog external sensor path | Both generations describe an analog indoor-PCB sensor accessory with adapter/switch/model constraints; neither describes a bus temperature injection. | High for supported products. |
+| IN770SAM user manual | v1.0.3, 2023-07-20 | NASA gateway scan/poll/cache model | Scans configured NASA devices and polls/caches their variables; exposes ambient/control values to BACnet, Modbus and KNX. | High for gateway behavior, medium for Samsung-side semantics because Intesis is the gateway vendor. |
+| INMBSSAM001R100 user manual | r1.2, 2019-04 | Single-IDU NASA external-reference evidence | Separates control reference, return-air measurement, real setpoint and writable external reference. The external value is sent toward the remote-controller bus and requires Samsung-side source selection. | High for this gateway; third-party observation, not a Samsung packet specification. |
+| CL-MC03/CL-IM06 Modbus register and installation documents | register maps 2016-09-27; installation revision 2020-11-17 | Read/write asymmetry | Read map exposes room temperature; write map omits it while allowing setpoint and discharge-related writes. This contradicts any claim that every gateway-visible room value is generically writable. | High for this discontinued interface only. |
+
+### Explicit discrepancies and limits
+
+- **Wired-controller bus naming differs by generation.** WH00/WE10-era NonNASA
+  documents separate indoor/outdoor COM1 from controller COM2/F3-F4. NASA
+  SH00N/SH10N submittals instead draw wired controllers in group-control examples on
+  F1/F2 and call it main-system communication. These are not normalized into one
+  topology; the safest interpretation is generation/product-specific wiring.
+- **External temperature write capability differs by gateway.** The NASA
+  INMBSSAM001R100 exposes a writable external reference, while the discontinued
+  CL-MC03 register set exposes room temperature as read-only. This is a product and
+  protocol difference, not evidence that either behavior transfers to NonNASA Cmd20.
+- **Discovery time differs by client and scale.** A local wired controller reports
+  roughly three minutes for initial tracking; DMS 2.5 allows up to 30 minutes on a
+  large installation. Neither number is a packet timeout suitable for this library.
+- **“New communication” and NASA are closely associated but not interchangeable in
+  every sentence.** Samsung's DMS manual prohibits mixing NEW and conventional
+  devices on a channel, while the catalog explicitly labels S-NET Pro 2 as NASA and
+  S-NET Pro as NonNASA. No document supplies a byte-level translator.
+- **No official download defines a NASA or NonNASA frame layout.** None of the 243
+  inspected PDFs assigns NonNASA commands, byte offsets, checksum rules, sender
+  addresses, Cmd20 provenance, or NASA message IDs. Those conclusions must remain
+  capture-derived.
+
+### Cross-reference to captured traffic
+
+Official tracking/discovery evidence makes startup and rescan captures scientifically
+valuable, but it does not identify any observed frame by itself. The existing
+NonNASA captures show fixed 14-byte traffic between `0x00` and `0xC8`; no Samsung
+download maps DMS virtual controller addresses, wired-controller main/sub roles, or
+NASA group-control addressing onto `0x00`, `0xC8`, `0xD0`, `0xAD`, or `0xF0`.
+Likewise, the official return-air definition strengthens the interpretation of Cmd20
+byte 5 as room-like, but does not resolve raw ROOM-TH versus selected/averaged control
+reference. The controlled WH00 capture remains the smallest decisive experiment.
+
+The upstream issue, discussion and pull-request search did not provide missing
+official field semantics. Discussion #261 remains the directly relevant request for
+source-selection captures. Issue #362 documents a current NonNASA controller-
+registration loop on another model, and merged PR #363 addresses NonNASA bus timing;
+both reinforce the need to capture startup/tracking and respect bus timing, but
+neither maps a temperature byte or authorizes external-temperature writes. No open or
+merged pull request found implements generic external room-temperature injection.
+
 ## Sources
 
 - Local evidence: [`protocol-inventory.md`](../../docs_src/wiki/non_nasa/protocol-inventory.md),
